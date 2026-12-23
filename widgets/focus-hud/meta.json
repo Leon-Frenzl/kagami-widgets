@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Kombiniertes Fokus-Timer- & Notiz-Scratchpad-Widget aus dem Kagami-Starter-Pack.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "focus", "notes", "pomodoro", "offline"]
+}

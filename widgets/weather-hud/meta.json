@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Atmosphärisches Wetter-HUD mit 12-Stunden-Temperaturkurve, Sonnenbogen und Geo-Autoerkennung.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "weather", "forecast", "sun-arc", "http"]
+}

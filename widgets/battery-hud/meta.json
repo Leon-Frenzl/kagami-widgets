@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Akku- & Bluetooth-Geräte-Ladestand-HUD (Laptop, Kopfhörer, Maus, Controller).",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "battery", "bluetooth", "power", "offline"]
+}

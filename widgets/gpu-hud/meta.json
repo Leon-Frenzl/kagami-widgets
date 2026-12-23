@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Direkte NVIDIA-NVML-GPU-Telemetrie mit Auslastung, VRAM, Temperatur und Leistungsaufnahme in Watt.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "gpu", "nvml", "vram", "thermals"]
+}

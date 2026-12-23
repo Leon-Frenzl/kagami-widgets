@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Live GitHub-Contribution-Heatmap mit Streak-Zähler und konfigurierbarem GitHub-Benutzernamen.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "github", "heatmap", "contributions", "http"]
+}

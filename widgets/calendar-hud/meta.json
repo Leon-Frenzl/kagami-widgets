@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Minimalistischer Monatskalender mit Kalenderwoche und akzentuiertem Tages-Highlight.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "calendar", "date", "minimal", "offline"]
+}

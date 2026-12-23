@@ -1,0 +1,8 @@
+{
+  "category": "ricing",
+  "category_label": "Ricing & Ästhetik",
+  "description": "Klassischer Linux-Cava-Audio-Visualizer mit 32 flüssigen WASAPI-FFT-Balken.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "cava", "audio", "fft", "visualizer"]
+}

@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Präzises System-Telemetrie-HUD für CPU, RAM, Laufwerk, Live-Sparkline, Netzwerk und Uptime.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "system", "cpu", "ram", "telemetry"]
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/Leon-Frenzl/kagami-widgets",
-  "updated_at": "2026-12-23T13:34:28Z",
-  "count": 48,
+  "updated_at": "2026-12-23T14:53:29Z",
+  "count": 60,
   "widgets": [
     {
       "id": "air-quality-uv",
@@ -114,6 +114,33 @@
       "size_bytes": 1857
     },
     {
+      "id": "battery-hud",
+      "name": "Power & Bluetooth HUD",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Akku- & Bluetooth-Geräte-Ladestand-HUD (Laptop, Kopfhörer, Maus, Controller).",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "battery",
+        "bluetooth",
+        "power",
+        "offline"
+      ],
+      "width": 330,
+      "height": 148,
+      "permissions": {
+        "system_stats": true,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/battery-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/battery-hud.png",
+      "sha256": "e774a26a235bce8389b0aafba6522262b4fa05bf88b4e4d095b838b93bb88679",
+      "size_bytes": 2113
+    },
+    {
       "id": "binary-clock",
       "name": "Binary BCD Clock",
       "category": "ricing",
@@ -165,6 +192,87 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/calculator-hud.png",
       "sha256": "6917fc2a1f564f28ed853d751f30d1979636aef016fb4b2657edd82bc6c10399",
       "size_bytes": 2095
+    },
+    {
+      "id": "calendar-hud",
+      "name": "Minimal Calendar",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Minimalistischer Monatskalender mit Kalenderwoche und akzentuiertem Tages-Highlight.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "calendar",
+        "date",
+        "minimal",
+        "offline"
+      ],
+      "width": 352,
+      "height": 248,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/calendar-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/calendar-hud.png",
+      "sha256": "c139a812c7a120f7e670fdbdbbb32111af86980aab75496d6088e6307fe02080",
+      "size_bytes": 2133
+    },
+    {
+      "id": "cava-hud",
+      "name": "Cava Audio Visualizer",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Klassischer Linux-Cava-Audio-Visualizer mit 32 flüssigen WASAPI-FFT-Balken.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "cava",
+        "audio",
+        "fft",
+        "visualizer"
+      ],
+      "width": 760,
+      "height": 110,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/cava-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/cava-hud.png",
+      "sha256": "a2f4624fd011937e6a2aa24aad62d19ea489be03d7d2ecde3785403242ea7a1c",
+      "size_bytes": 3078
+    },
+    {
+      "id": "clock-glass",
+      "name": "Depth Clock",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Kagamis ikonische Depth Clock: riesige Typografie hinter deinem Wallpaper-Motiv via lokalem ONNX-Cutout.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "clock",
+        "depth",
+        "onnx",
+        "hero"
+      ],
+      "width": 2286,
+      "height": 636,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/clock-glass.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/clock-glass.png",
+      "sha256": "9850f34f4cf075f11f33fe04ada1ed6e79ce61b82202bca58562fc902deee120",
+      "size_bytes": 2678
     },
     {
       "id": "color-palette",
@@ -410,6 +518,60 @@
       "size_bytes": 1517
     },
     {
+      "id": "focus-hud",
+      "name": "Focus & Scratchpad HUD",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Kombiniertes Fokus-Timer- & Notiz-Scratchpad-Widget aus dem Kagami-Starter-Pack.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "focus",
+        "notes",
+        "pomodoro",
+        "offline"
+      ],
+      "width": 430,
+      "height": 186,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/focus-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/focus-hud.png",
+      "sha256": "5f9e2caaeddb03f0823619569ef01d1c70278cde1b02a8b8c39c5c3f6e6e8f82",
+      "size_bytes": 3219
+    },
+    {
+      "id": "github-heatmap",
+      "name": "GitHub Heatmap",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Live GitHub-Contribution-Heatmap mit Streak-Zähler und konfigurierbarem GitHub-Benutzernamen.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "github",
+        "heatmap",
+        "contributions",
+        "http"
+      ],
+      "width": 352,
+      "height": 160,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/github-heatmap.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/github-heatmap.png",
+      "sha256": "1caed8370a59165a765aa2d57f1d67e84a8a9e271157f1d4d320a34a5fbf1cd7",
+      "size_bytes": 2620
+    },
+    {
       "id": "github-repo-stats",
       "name": "GitHub Repo Monitor",
       "category": "dev",
@@ -435,6 +597,33 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/github-repo-stats.png",
       "sha256": "46c86f8f084621a4c4e9e3c04fc887d3f1baa155d895b610bf0836f6df483d6a",
       "size_bytes": 2139
+    },
+    {
+      "id": "gpu-hud",
+      "name": "GPU & Thermals",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Direkte NVIDIA-NVML-GPU-Telemetrie mit Auslastung, VRAM, Temperatur und Leistungsaufnahme in Watt.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "gpu",
+        "nvml",
+        "vram",
+        "thermals"
+      ],
+      "width": 352,
+      "height": 144,
+      "permissions": {
+        "system_stats": true,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/gpu-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/gpu-hud.png",
+      "sha256": "e3945c63c02c1608e8803af992c28b2a00666a191a24ca368d8b2ac5a1120b00",
+      "size_bytes": 1940
     },
     {
       "id": "habit-tracker",
@@ -488,6 +677,33 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/hackernews-hud.png",
       "sha256": "392c9732dfeb526e6da0d5450c8e7a79afc88d92d8cb74e2691410cd8c952c18",
       "size_bytes": 2325
+    },
+    {
+      "id": "haiku-hud",
+      "name": "Zen Haiku & Quote",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Japanische Haikus (Matsuo Bashō, Issa, Buson) in feiner Serif-Typografie für ruhige Desktop-Setups.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "haiku",
+        "japanese",
+        "zen",
+        "offline"
+      ],
+      "width": 352,
+      "height": 140,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/haiku-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/haiku-hud.png",
+      "sha256": "182bfa16a17527387b95f8ba4ad98c5f0b53a5c478f8c2c7181d4ce218c17d1a",
+      "size_bytes": 2057
     },
     {
       "id": "ip-network-info",
@@ -596,6 +812,33 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/market-ticker.png",
       "sha256": "9fea432b85fd430827c69ce787856821c60ba1640c029ca1c88e4b72113df98a",
       "size_bytes": 2331
+    },
+    {
+      "id": "media-visualizer",
+      "name": "Sonic Now-Playing HUD",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Now-Playing-Medien-HUD mit Albumcover, Fortschrittsbalken, SMTC-Steuerung und integriertem FFT-Spektrum.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "media",
+        "spotify",
+        "smtc",
+        "visualizer"
+      ],
+      "width": 432,
+      "height": 208,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/media-visualizer.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/media-visualizer.png",
+      "sha256": "478c2ce602796382c9b223d471aeb17bed2dd168756b339404981362bee04059",
+      "size_bytes": 4353
     },
     {
       "id": "memory-breakdown",
@@ -976,6 +1219,33 @@
       "size_bytes": 2074
     },
     {
+      "id": "status-pill",
+      "name": "Minimal Status Pill",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Minimale Desktop-Status-Pill für aktives Fenster, Schnellaktionen und Systemstatus.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "status",
+        "pill",
+        "minimal",
+        "system"
+      ],
+      "width": 520,
+      "height": 38,
+      "permissions": {
+        "system_stats": true,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/status-pill.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/status-pill.png",
+      "sha256": "4e7b283f303f22917da39b5a5aa42fc4044d2ead4be18b38c45d1347fef3828b",
+      "size_bytes": 1783
+    },
+    {
       "id": "steam-status",
       "name": "Service Status Board",
       "category": "dev",
@@ -1055,6 +1325,33 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/sun-daylight-arc.png",
       "sha256": "e2afa2ca5260b8e57bd4fb899e1d0841ca3a99b1153d636e8210eaae02f7bdc0",
       "size_bytes": 2163
+    },
+    {
+      "id": "system-monitor",
+      "name": "Telemetry Core",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Präzises System-Telemetrie-HUD für CPU, RAM, Laufwerk, Live-Sparkline, Netzwerk und Uptime.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "system",
+        "cpu",
+        "ram",
+        "telemetry"
+      ],
+      "width": 430,
+      "height": 246,
+      "permissions": {
+        "system_stats": true,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/system-monitor.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/system-monitor.png",
+      "sha256": "b6421169fc754b9f2c9b78f0c4034766574494b9b08006f6555dd92072172087",
+      "size_bytes": 3432
     },
     {
       "id": "todo-hud",
@@ -1188,6 +1485,33 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/wave-oscilloscope.png",
       "sha256": "7460462954866b5fe6442fe54dbae743887568d76587da5c5e8804976e9bc169",
       "size_bytes": 1715
+    },
+    {
+      "id": "weather-hud",
+      "name": "Atmosphere & Sun Arc",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Atmosphärisches Wetter-HUD mit 12-Stunden-Temperaturkurve, Sonnenbogen und Geo-Autoerkennung.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "starter",
+        "weather",
+        "forecast",
+        "sun-arc",
+        "http"
+      ],
+      "width": 432,
+      "height": 216,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/weather-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/weather-hud.png",
+      "sha256": "474604721ec8d2038e30f97e7af97af7f1a84e935874fd1df1979022fe8bbfc9",
+      "size_bytes": 5557
     },
     {
       "id": "word-clock",

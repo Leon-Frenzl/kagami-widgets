@@ -1,0 +1,8 @@
+{
+  "category": "ricing",
+  "category_label": "Ricing & Ästhetik",
+  "description": "Now-Playing-Medien-HUD mit Albumcover, Fortschrittsbalken, SMTC-Steuerung und integriertem FFT-Spektrum.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "media", "spotify", "smtc", "visualizer"]
+}

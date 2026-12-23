@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Minimale Desktop-Status-Pill für aktives Fenster, Schnellaktionen und Systemstatus.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["starter", "status", "pill", "minimal", "system"]
+}
