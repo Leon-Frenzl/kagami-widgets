@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Frei konfigurierbarer RSS- & Atom-Reader mit Presets (Rust Blog, Lobste.rs, Heise) direkt am Desktop.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["rss", "atom", "news", "feed", "dev", "http"]
+}

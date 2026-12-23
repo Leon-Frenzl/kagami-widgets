@@ -1,9 +1,64 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/Leon-Frenzl/kagami-widgets",
-  "updated_at": "2026-12-23T13:25:47Z",
-  "count": 36,
+  "updated_at": "2026-12-23T13:34:28Z",
+  "count": 48,
   "widgets": [
+    {
+      "id": "air-quality-uv",
+      "name": "Air Quality & UV Index",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Live-Umweltdaten (EU Air Quality Index, Feinstaub PM2.5, PM10 & UV-Index) über die kostenfreie Open-Meteo API.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "aqi",
+        "weather",
+        "uv",
+        "air-quality",
+        "http"
+      ],
+      "width": 340,
+      "height": 156,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/air-quality-uv.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/air-quality-uv.png",
+      "sha256": "a4abbbf196ceaf27e4fba4bd91dd33a59a13d19e2bacd946b1a47be57248371b",
+      "size_bytes": 1937
+    },
+    {
+      "id": "ambient-noise",
+      "name": "Ambient Focus Mixer",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Synthetischer Web-Audio-Fokus-Mixer (Regen, Brown Noise, Pink Noise, Wind) — 100 % offline ohne Audio-Dateien.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "audio",
+        "noise",
+        "focus",
+        "rain",
+        "ambient",
+        "offline"
+      ],
+      "width": 340,
+      "height": 200,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/ambient-noise.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/ambient-noise.png",
+      "sha256": "ae8bcb0a11b13c2d3f9df50a7736d890e90455486ab91f83763e5ecf7f4c71b7",
+      "size_bytes": 2381
+    },
     {
       "id": "analog-clock",
       "name": "Swiss Analog Clock",
@@ -139,6 +194,33 @@
       "size_bytes": 1738
     },
     {
+      "id": "conway-life",
+      "name": "Game of Life Matrix",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Interaktives Conway's Game of Life im Dot-Matrix-Stil in deiner Wallpaper-Akzentfarbe — klickbar zum Zeichnen.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "automata",
+        "conway",
+        "canvas",
+        "ambient",
+        "offline"
+      ],
+      "width": 340,
+      "height": 210,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/conway-life.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/conway-life.png",
+      "sha256": "76158a020ae4fb600500aec336d5257422d651b88f3376fd2b4c7cc0b0fdb2d6",
+      "size_bytes": 2091
+    },
+    {
       "id": "countdown-hud",
       "name": "Countdown HUD",
       "category": "productivity",
@@ -271,6 +353,34 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/disk-rings.png",
       "sha256": "b7d3c50d0dc57ff39588851c136afe7a501ce2da0266fbb47b59dd6641e7c7e9",
       "size_bytes": 2036
+    },
+    {
+      "id": "epoch-clock",
+      "name": "Unix Epoch & ISO Clock",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Live Unix-Epoch-Timestamp, ISO-8601 UTC-Zeit und ISO-Kalenderwoche mit 1-Klick-Kopie für Backend- & DevOps-Workflows.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "unix",
+        "epoch",
+        "iso8601",
+        "utc",
+        "dev",
+        "offline"
+      ],
+      "width": 340,
+      "height": 148,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/epoch-clock.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/epoch-clock.png",
+      "sha256": "b4ffa177e3f31ae48663881b506bee075f57132be8c7282a7305c30c73cae33b",
+      "size_bytes": 1596
     },
     {
       "id": "flip-clock",
@@ -434,6 +544,33 @@
       "size_bytes": 2284
     },
     {
+      "id": "kanji-of-the-day",
+      "name": "Kanji of the Day",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Kalligrafisches Kanji des Tages (鏡 Kagami, 静 Stille, 刃 Klinge, 空 Leere…) mit Lesung, Bedeutung & Klick-Wechsel.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "kanji",
+        "japanese",
+        "aesthetic",
+        "minimal",
+        "offline"
+      ],
+      "width": 280,
+      "height": 200,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/kanji-of-the-day.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/kanji-of-the-day.png",
+      "sha256": "f4fc773b64259442478a7458f32b70f050ef10a806dff9cfc13e25cda970c76b",
+      "size_bytes": 2130
+    },
+    {
       "id": "market-ticker",
       "name": "Market & FX Ticker",
       "category": "dev",
@@ -486,6 +623,33 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/memory-breakdown.png",
       "sha256": "fa374b3d0c3467a8117d6ea9a3fb12661aeb6fee002865741dad00e2f0cfeb3b",
       "size_bytes": 1962
+    },
+    {
+      "id": "mini-kanban",
+      "name": "Mini Kanban Board",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Kompaktes 3-Spalten-Desktop-Board (TODO · DOING · DONE) mit Inline-Add, 1-Klick-Weiterschieben und lokalem Speicher.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "kanban",
+        "tasks",
+        "board",
+        "workflow",
+        "offline"
+      ],
+      "width": 440,
+      "height": 220,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/mini-kanban.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/mini-kanban.png",
+      "sha256": "527b62de8f60d8e296905efda2b31138f6cb1714291d22cd2f11fd66e35efdb1",
+      "size_bytes": 2102
     },
     {
       "id": "moon-phase",
@@ -542,6 +706,60 @@
       "size_bytes": 2071
     },
     {
+      "id": "nixie-clock",
+      "name": "Nixie Tube Clock",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Retro-Nixie-Röhren-Uhr mit glühenden Ziffern in Glaszylindern, feinem Anoden-Gitter und warmem Kathoden-Glow.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "clock",
+        "nixie",
+        "retro",
+        "tubes",
+        "offline"
+      ],
+      "width": 380,
+      "height": 152,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/nixie-clock.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/nixie-clock.png",
+      "sha256": "bbd45e501be859e17fa7a787c7ffae698991d25f8545679fdc585093c62938ab",
+      "size_bytes": 1602
+    },
+    {
+      "id": "password-gen",
+      "name": "Crypto Password Vault",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "100 % lokaler Passwort-Generator auf Basis von crypto.getRandomValues mit Längenregler, Entropie-Anzeige & 1-Klick-Copy.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "password",
+        "security",
+        "crypto",
+        "generator",
+        "offline"
+      ],
+      "width": 340,
+      "height": 166,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/password-gen.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/password-gen.png",
+      "sha256": "d7974fbec1d74c1fa705315e62fd426fa4072c93609e88fb197e9af48f26f773",
+      "size_bytes": 1809
+    },
+    {
       "id": "photo-frame",
       "name": "Photo Frame",
       "category": "ricing",
@@ -569,6 +787,34 @@
       "size_bytes": 2046
     },
     {
+      "id": "ping-monitor",
+      "name": "Live Latency & Jitter",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Echtzeit-Latenz- & Jitter-Graph (Cloudflare, GitHub, Google) mit Live-Sparkline und Qualitäts-Indikator für Gamer & Devs.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "ping",
+        "latency",
+        "jitter",
+        "gaming",
+        "network",
+        "http"
+      ],
+      "width": 360,
+      "height": 172,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/ping-monitor.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/ping-monitor.png",
+      "sha256": "64880291b8fa7a19fca55548793c68672f0f26c58b3f4c04f0643e2cff51f144",
+      "size_bytes": 2409
+    },
+    {
       "id": "pomodoro-ring",
       "name": "Pomodoro Ring",
       "category": "productivity",
@@ -594,6 +840,33 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/pomodoro-ring.png",
       "sha256": "bd591874c81d45c003e8a43a56f9336b7247f57bc77a66fc5601402b7fdb516f",
       "size_bytes": 2124
+    },
+    {
+      "id": "qr-share",
+      "name": "Offline QR Drop",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "100 % lokaler Offline-QR-Code-Generator: Link oder Text eintippen und direkt mit dem Smartphone abscannen.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "qr",
+        "share",
+        "mobile",
+        "utility",
+        "offline"
+      ],
+      "width": 240,
+      "height": 276,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/qr-share.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/qr-share.png",
+      "sha256": "cc4d3b2228a91328edfb3b3cd1a951f42b2accfe1f9d2410c7b1a14742f1b291",
+      "size_bytes": 3413
     },
     {
       "id": "quick-notes",
@@ -675,6 +948,34 @@
       "size_bytes": 1736
     },
     {
+      "id": "rss-reader",
+      "name": "RSS & Atom Feed HUD",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Frei konfigurierbarer RSS- & Atom-Reader mit Presets (Rust Blog, Lobste.rs, Heise) direkt am Desktop.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "rss",
+        "atom",
+        "news",
+        "feed",
+        "dev",
+        "http"
+      ],
+      "width": 380,
+      "height": 240,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/rss-reader.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/rss-reader.png",
+      "sha256": "bb4c1a9d6574abcded5908093406035dd349badbf28d654f793c3a6a0c9bbffa",
+      "size_bytes": 2074
+    },
+    {
       "id": "steam-status",
       "name": "Service Status Board",
       "category": "dev",
@@ -727,6 +1028,33 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/stopwatch-hud.png",
       "sha256": "d2a4961ab43634b317e19e8b7c76b8b746b352aa5967b68e643050f02f2fc99b",
       "size_bytes": 1872
+    },
+    {
+      "id": "sun-daylight-arc",
+      "name": "Solar Arc & Golden Hour",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Astronomischer Sonnenbogen (100 % lokal berechnet) mit aktuellem Sonnenstand, Tageslänge und Goldener Stunde.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "sun",
+        "daylight",
+        "astronomy",
+        "minimal",
+        "offline"
+      ],
+      "width": 360,
+      "height": 176,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/sun-daylight-arc.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/sun-daylight-arc.png",
+      "sha256": "e2afa2ca5260b8e57bd4fb899e1d0841ca3a99b1153d636e8210eaae02f7bdc0",
+      "size_bytes": 2163
     },
     {
       "id": "todo-hud",

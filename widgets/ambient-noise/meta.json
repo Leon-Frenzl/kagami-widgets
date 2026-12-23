@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Synthetischer Web-Audio-Fokus-Mixer (Regen, Brown Noise, Pink Noise, Wind) — 100 % offline ohne Audio-Dateien.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["audio", "noise", "focus", "rain", "ambient", "offline"]
+}

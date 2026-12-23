@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "100 % lokaler Passwort-Generator auf Basis von crypto.getRandomValues mit Längenregler, Entropie-Anzeige & 1-Klick-Copy.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["password", "security", "crypto", "generator", "offline"]
+}

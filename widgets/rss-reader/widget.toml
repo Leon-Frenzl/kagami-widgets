@@ -1,0 +1,16 @@
+id = "rss-reader"
+name = "RSS & Atom Feed HUD"
+x = 860
+y = 120
+width = 380
+height = 240
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = true
+storage = true
+shell = []

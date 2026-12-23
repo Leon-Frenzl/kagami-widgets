@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Echtzeit-Latenz- & Jitter-Graph (Cloudflare, GitHub, Google) mit Live-Sparkline und Qualitäts-Indikator für Gamer & Devs.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["ping", "latency", "jitter", "gaming", "network", "http"]
+}

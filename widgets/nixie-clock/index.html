@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; align-items:center; justify-content:center; gap:8px; cursor:grab; }
+  .tube {
+    position:relative; width:50px; height:108px; border-radius:24px 24px 8px 8px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(16,10,8,0.68) 18%, rgba(12,8,6,0.82) 82%, rgba(255,140,60,0.12) 100%);
+    border:1px solid rgba(255, 190, 140, 0.24);
+    box-shadow:inset 0 0 18px rgba(255, 108, 36, 0.14), 0 10px 24px rgba(0,0,0,0.45);
+    display:grid; place-items:center;
+    overflow:hidden;
+  }
+  .tube::before {
+    content:""; position:absolute; inset:8px 5px 14px;
+    background-image:radial-gradient(rgba(255,200,150,0.14) 1px, transparent 1px);
+    background-size:6px 6px;
+    pointer-events:none;
+  }
+  .tube::after {
+    content:""; position:absolute; bottom:0; left:0; right:0; height:12px;
+    background:linear-gradient(180deg, rgba(60,44,36,0.7), rgba(22,16,14,0.95));
+    border-top:1px solid rgba(255,180,120,0.2);
+  }
+  .ghost { position:absolute; font-size:50px; font-weight:300; color:rgba(255,140,70,0.08); transform:translateY(-4px); }
+  .num {
+    position:relative; z-index:2;
+    font-size:50px; font-weight:300; line-height:1;
+    color:#ffb870;
+    transform:translateY(-4px);
+    text-shadow:
+      0 0 6px #ff7b29,
+      0 0 16px #ff5a14,
+      0 0 32px rgba(255, 80, 16, 0.72);
+    font-variant-numeric:tabular-nums;
+  }
+  .sep { display:flex; flex-direction:column; gap:14px; padding:0 2px; }
+  .sep span {
+    width:5px; height:5px; border-radius:99px;
+    background:#ff9a44;
+    box-shadow:0 0 8px #ff6a18, 0 0 14px rgba(255,90,20,0.8);
+  }
+</style>
+</head>
+<body>
+  <div class="card" data-kagami-drag>
+    <div class="tube"><span class="ghost">8</span><span class="num" id="d0">0</span></div>
+    <div class="tube"><span class="ghost">8</span><span class="num" id="d1">0</span></div>
+    <div class="sep"><span></span><span></span></div>
+    <div class="tube"><span class="ghost">8</span><span class="num" id="d2">0</span></div>
+    <div class="tube"><span class="ghost">8</span><span class="num" id="d3">0</span></div>
+    <div class="sep"><span></span><span></span></div>
+    <div class="tube"><span class="ghost">8</span><span class="num" id="d4">0</span></div>
+    <div class="tube"><span class="ghost">8</span><span class="num" id="d5">0</span></div>
+  </div>
+<script>
+let timer = null;
+function tick() {
+  const d = new Date();
+  const s = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join('');
+  for (let i = 0; i < 6; i++) document.getElementById('d' + i).textContent = s[i];
+}
+function startLoop() { clearInterval(timer); tick(); timer = setInterval(tick, 1000); }
+window.addEventListener('kagami:visibility', (e) => {
+  if (e.detail && e.detail.visible === false) clearInterval(timer);
+  else startLoop();
+});
+startLoop();
+</script>
+</body>
+</html>

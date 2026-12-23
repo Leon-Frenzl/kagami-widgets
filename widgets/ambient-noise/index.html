@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+  .head { display:flex; justify-content:space-between; align-items:center; cursor:grab; }
+  .power { background:transparent; border:1px solid var(--kg-line); color:var(--kg-fg); border-radius:6px; padding:3px 10px; font-family:inherit; font-size:10px; font-weight:700; letter-spacing:1px; cursor:pointer; }
+  .power.on { background:var(--kg-accent); color:#0b0d12; border-color:transparent; }
+  .channels { display:flex; flex-direction:column; gap:9px; }
+  .ch { display:grid; grid-template-columns:92px 1fr 34px; align-items:center; gap:10px; }
+  .lbl { font-size:10.5px; letter-spacing:1px; color:var(--kg-fg); text-transform:uppercase; }
+  .pct { font-size:10px; color:var(--kg-fg-muted); text-align:right; font-variant-numeric:tabular-nums; }
+  input[type="range"] { width:100%; accent-color:var(--kg-accent); cursor:pointer; height:4px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">AMBIENT MIXER</span>
+      <button class="power" id="powerBtn" type="button">START</button>
+    </div>
+    <div class="channels" id="channels"></div>
+  </div>
+<script>
+const TRACKS = [
+  { id: 'rain',  name: 'REGEN',       filter: 'bandpass', freq: 1100, q: 0.7, type: 'white' },
+  { id: 'brown', name: 'BROWN NOISE', filter: 'lowpass',  freq: 260,  q: 0.6, type: 'brown' },
+  { id: 'pink',  name: 'PINK NOISE',  filter: 'lowpass',  freq: 1400, q: 0.5, type: 'pink'  },
+  { id: 'wind',  name: 'WIND',        filter: 'bandpass', freq: 420,  q: 2.2, type: 'pink'  }
+];
+
+let levels = { rain: 55, brown: 40, pink: 0, wind: 25 };
+let audioCtx = null;
+let gains = {};
+let playing = false;
+
+const channelsEl = document.getElementById('channels');
+const powerBtn = document.getElementById('powerBtn');
+
+function makeNoiseBuffer(ctx, kind) {
+  const sr = ctx.sampleRate;
+  const len = sr * 3;
+  const buf = ctx.createBuffer(1, len, sr);
+  const out = buf.getChannelData(0);
+  let last = 0, b0 = 0, b1 = 0, b2 = 0;
+  for (let i = 0; i < len; i++) {
+    const w = Math.random() * 2 - 1;
+    if (kind === 'brown') {
+      last = (last + 0.02 * w) / 1.02;
+      out[i] = last * 3.2;
+    } else if (kind === 'pink') {
+      b0 = 0.997 * b0 + w * 0.029;
+      b1 = 0.985 * b1 + w * 0.032;
+      b2 = 0.950 * b2 + w * 0.048;
+      out[i] = (b0 + b1 + b2 + w * 0.05) * 1.4;
+    } else {
+      out[i] = w * 0.45;
+    }
+  }
+  return buf;
+}
+
+function ensureAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  for (const t of TRACKS) {
+    const src = audioCtx.createBufferSource();
+    src.buffer = makeNoiseBuffer(audioCtx, t.type);
+    src.loop = true;
+    const flt = audioCtx.createBiquadFilter();
+    flt.type = t.filter;
+    flt.frequency.value = t.freq;
+    flt.Q.value = t.q;
+    const g = audioCtx.createGain();
+    g.gain.value = (levels[t.id] || 0) / 100 * 0.35;
+    src.connect(flt);
+    flt.connect(g);
+    g.connect(audioCtx.destination);
+    src.start();
+    gains[t.id] = g;
+  }
+}
+
+function applyGains() {
+  if (!audioCtx) return;
+  for (const t of TRACKS) {
+    if (gains[t.id]) {
+      gains[t.id].gain.setTargetAtTime(playing ? (levels[t.id] || 0) / 100 * 0.35 : 0, audioCtx.currentTime, 0.08);
+    }
+  }
+}
+
+function render() {
+  powerBtn.textContent = playing ? 'AKTIV' : 'START';
+  powerBtn.classList.toggle('on', playing);
+  channelsEl.replaceChildren();
+  for (const t of TRACKS) {
+    const row = document.createElement('div');
+    row.className = 'ch';
+    const lbl = document.createElement('span');
+    lbl.className = 'lbl';
+    lbl.textContent = t.name;
+    const sl = document.createElement('input');
+    sl.type = 'range';
+    sl.min = '0'; sl.max = '100';
+    sl.value = String(levels[t.id] || 0);
+    const pct = document.createElement('span');
+    pct.className = 'pct';
+    pct.textContent = `${levels[t.id] || 0}%`;
+    sl.addEventListener('input', () => {
+      levels[t.id] = parseInt(sl.value, 10);
+      pct.textContent = `${levels[t.id]}%`;
+      applyGains();
+      window.kagami.storage.set('levels', levels).catch(() => {});
+    });
+    row.append(lbl, sl, pct);
+    channelsEl.appendChild(row);
+  }
+}
+
+powerBtn.addEventListener('click', async () => {
+  ensureAudio();
+  if (audioCtx.state === 'suspended') await audioCtx.resume();
+  playing = !playing;
+  applyGains();
+  render();
+});
+
+async function init() {
+  try {
+    const saved = await window.kagami.storage.get('levels');
+    if (saved && typeof saved === 'object') levels = { ...levels, ...saved };
+  } catch {}
+  if (window.__kagamiPreview) playing = true;
+  render();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "100 % lokaler Offline-QR-Code-Generator: Link oder Text eintippen und direkt mit dem Smartphone abscannen.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["qr", "share", "mobile", "utility", "offline"]
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; gap:9px; }
+  .head { display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px solid var(--kg-line); cursor:grab; }
+  .feed-btn { background:transparent; border:1px solid var(--kg-line); color:var(--kg-fg); border-radius:6px; padding:2px 8px; font-family:inherit; font-size:9.5px; letter-spacing:0.8px; cursor:pointer; }
+  .feed-btn:hover { border-color:var(--kg-accent); color:var(--kg-accent); }
+  .items { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:6px; }
+  .entry { display:flex; flex-direction:column; gap:2px; }
+  .title { font-size:11.5px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 6px var(--kg-shadow); }
+  .meta { font-size:9.5px; color:var(--kg-fg-muted); }
+  .dot { color:var(--kg-accent); margin-right:6px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">RSS READER</span>
+      <button class="feed-btn" id="feedBtn" type="button">RUST BLOG</button>
+    </div>
+    <div class="items" id="items"></div>
+  </div>
+<script>
+const FEEDS = [
+  { name: 'RUST BLOG', url: 'https://blog.rust-lang.org/feed.xml' },
+  { name: 'LOBSTE.RS', url: 'https://lobste.rs/rss' },
+  { name: 'HEISE',     url: 'https://www.heise.de/rss/heise-atom.xml' }
+];
+let fIdx = 0;
+let isVisible = true;
+const feedBtn = document.getElementById('feedBtn');
+const itemsEl = document.getElementById('items');
+
+async function fetchText(url) {
+  try {
+    if (window.kagami && window.kagami.httpGet) {
+      const r = await window.kagami.httpGet(url);
+      if (r && r.status >= 200 && r.status < 300 && r.body) return r.body;
+    }
+  } catch {}
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return await r.text();
+}
+
+function parseEntries(xmlText) {
+  const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+  const nodes = Array.from(doc.querySelectorAll('item, entry')).slice(0, 5);
+  return nodes.map(n => ({
+    title: (n.querySelector('title')?.textContent || 'Ohne Titel').trim(),
+    date: (n.querySelector('pubDate, published, updated')?.textContent || '').trim().slice(0, 16)
+  }));
+}
+
+async function poll() {
+  const f = FEEDS[fIdx % FEEDS.length];
+  feedBtn.textContent = f.name;
+  try {
+    const xml = await fetchText(f.url);
+    const list = parseEntries(xml);
+    itemsEl.replaceChildren();
+    for (const it of list) {
+      const row = document.createElement('div');
+      row.className = 'entry';
+      const t = document.createElement('div');
+      t.className = 'title';
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.textContent = '▸';
+      t.append(dot, document.createTextNode(it.title));
+      t.title = it.title;
+      const m = document.createElement('div');
+      m.className = 'meta';
+      m.textContent = `${f.name} · ${it.date || 'LIVE'}`;
+      row.append(t, m);
+      itemsEl.appendChild(row);
+    }
+  } catch {
+    itemsEl.replaceChildren();
+    const err = document.createElement('div');
+    err.className = 'meta';
+    err.textContent = 'Feed momentan nicht erreichbar.';
+    itemsEl.appendChild(err);
+  }
+}
+
+feedBtn.addEventListener('click', async () => {
+  fIdx = (fIdx + 1) % FEEDS.length;
+  try { await window.kagami.storage.set('fIdx', fIdx); } catch {}
+  poll();
+});
+window.addEventListener('kagami:visibility', (e) => { isVisible = !(e.detail && e.detail.visible === false); });
+
+async function init() {
+  try {
+    const saved = await window.kagami.storage.get('fIdx');
+    if (Number.isInteger(saved)) fIdx = saved;
+  } catch {}
+  poll();
+  setInterval(() => { if (isVisible) poll(); }, 15 * 60 * 1000);
+}
+init();
+</script>
+</body>
+</html>

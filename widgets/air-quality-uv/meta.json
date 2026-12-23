@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Live-Umweltdaten (EU Air Quality Index, Feinstaub PM2.5, PM10 & UV-Index) über die kostenfreie Open-Meteo API.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["aqi", "weather", "uv", "air-quality", "http"]
+}

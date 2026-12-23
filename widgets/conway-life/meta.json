@@ -1,0 +1,8 @@
+{
+  "category": "ricing",
+  "category_label": "Ricing & Ästhetik",
+  "description": "Interaktives Conway's Game of Life im Dot-Matrix-Stil in deiner Wallpaper-Akzentfarbe — klickbar zum Zeichnen.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["automata", "conway", "canvas", "ambient", "offline"]
+}

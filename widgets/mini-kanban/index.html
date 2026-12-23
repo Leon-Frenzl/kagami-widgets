@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:grab; }
+  .add-in { width:180px; background:rgba(0,0,0,0.28); border:1px solid var(--kg-line); color:var(--kg-fg); border-radius:6px; padding:3px 8px; font-family:inherit; font-size:11px; outline:none; user-select:text; }
+  .add-in:focus { border-color:var(--kg-accent); }
+  .cols { flex:1; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; min-height:0; }
+  .col { background:rgba(0,0,0,0.18); border:1px solid var(--kg-line); border-radius:9px; padding:7px; display:flex; flex-direction:column; gap:6px; min-height:0; }
+  .col-h { display:flex; justify-content:space-between; font-size:9px; font-weight:700; letter-spacing:1.3px; color:var(--kg-fg-muted); }
+  .col.doing .col-h { color:var(--kg-accent); }
+  .items { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:5px; scrollbar-width:none; }
+  .items::-webkit-scrollbar { display:none; }
+  .chip {
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09); border-radius:6px;
+    padding:5px 7px; font-size:10.5px; line-height:1.3;
+    display:flex; align-items:center; justify-content:space-between; gap:5px;
+    cursor:pointer; transition:border-color 0.14s;
+  }
+  .chip:hover { border-color:var(--kg-accent); }
+  .chip span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chip .arr { color:var(--kg-accent); font-size:10px; flex-shrink:0; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">MINI KANBAN</span>
+      <input id="addIn" class="add-in" placeholder="+ Karte & Enter…" maxlength="48" />
+    </div>
+    <div class="cols" id="cols"></div>
+  </div>
+<script>
+const COLS = [
+  { key: 'todo',  title: 'TODO' },
+  { key: 'doing', title: 'DOING' },
+  { key: 'done',  title: 'DONE' }
+];
+let cards = [
+  { id: 1, col: 'todo',  text: 'Steam-Seite texten' },
+  { id: 2, col: 'todo',  text: 'Showcase-Video' },
+  { id: 3, col: 'doing', text: '48 Widgets bauen' },
+  { id: 4, col: 'done',  text: 'Kagami v1.2.0' },
+  { id: 5, col: 'done',  text: 'SHA256-Katalog' }
+];
+
+const colsEl = document.getElementById('cols');
+const addIn = document.getElementById('addIn');
+
+async function persist() { try { await window.kagami.storage.set('kanban', cards); } catch {} }
+
+function advance(card) {
+  if (card.col === 'todo') card.col = 'doing';
+  else if (card.col === 'doing') card.col = 'done';
+  else cards = cards.filter(c => c.id !== card.id);
+  render(); persist();
+}
+
+function render() {
+  colsEl.replaceChildren();
+  for (const c of COLS) {
+    const col = document.createElement('div');
+    col.className = 'col ' + c.key;
+    const list = cards.filter(x => x.col === c.key);
+
+    const h = document.createElement('div');
+    h.className = 'col-h';
+    const t = document.createElement('span');
+    t.textContent = c.title;
+    const cnt = document.createElement('span');
+    cnt.textContent = String(list.length);
+    h.append(t, cnt);
+
+    const items = document.createElement('div');
+    items.className = 'items';
+    for (const item of list) {
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.title = item.col === 'done' ? 'Klick = Entfernen' : 'Klick = Weiter schieben';
+      chip.addEventListener('click', () => advance(item));
+      const txt = document.createElement('span');
+      txt.textContent = item.text;
+      const arr = document.createElement('span');
+      arr.className = 'arr';
+      arr.textContent = item.col === 'done' ? '×' : '→';
+      chip.append(txt, arr);
+      items.appendChild(chip);
+    }
+
+    col.append(h, items);
+    colsEl.appendChild(col);
+  }
+}
+
+addIn.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const text = addIn.value.trim();
+  if (!text) return;
+  cards.unshift({ id: Date.now() + Math.random(), col: 'todo', text });
+  addIn.value = '';
+  render(); persist();
+});
+
+async function init() {
+  try {
+    const saved = await window.kagami.storage.get('kanban');
+    if (Array.isArray(saved) && saved.length) cards = saved;
+  } catch {}
+  render();
+}
+init();
+</script>
+</body>
+</html>

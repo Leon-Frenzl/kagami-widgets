@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Live Unix-Epoch-Timestamp, ISO-8601 UTC-Zeit und ISO-Kalenderwoche mit 1-Klick-Kopie für Backend- & DevOps-Workflows.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["unix", "epoch", "iso8601", "utc", "dev", "offline"]
+}

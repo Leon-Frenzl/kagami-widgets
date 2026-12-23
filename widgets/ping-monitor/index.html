@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+  .head { display:flex; justify-content:space-between; align-items:center; cursor:grab; }
+  .target-btn { background:transparent; border:1px solid var(--kg-line); color:var(--kg-fg); border-radius:6px; padding:2px 8px; font-family:inherit; font-size:9.5px; letter-spacing:0.8px; cursor:pointer; }
+  .target-btn:hover { border-color:var(--kg-accent); color:var(--kg-accent); }
+  .metrics { display:flex; align-items:baseline; justify-content:space-between; cursor:grab; }
+  .ms { font-size:30px; font-weight:500; letter-spacing:-1px; font-variant-numeric:tabular-nums; text-shadow:0 2px 10px var(--kg-shadow); }
+  .ms small { font-size:13px; color:var(--kg-accent); margin-left:2px; }
+  .jit { font-size:10.5px; color:var(--kg-fg-muted); font-variant-numeric:tabular-nums; }
+  svg { width:100%; height:56px; display:block; overflow:visible; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">LATENCY MONITOR</span>
+      <button class="target-btn" id="targetBtn" type="button">CLOUDFLARE</button>
+    </div>
+    <div class="metrics" data-kagami-drag>
+      <span class="ms"><span id="msVal">—</span><small>ms</small></span>
+      <span class="jit" id="jitLbl">JITTER — ms · AVG — ms</span>
+    </div>
+    <svg id="svg" viewBox="0 0 332 56" data-kagami-drag>
+      <defs>
+        <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--kg-accent)" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="var(--kg-accent)" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <line x1="0" y1="28" x2="332" y2="28" stroke="var(--kg-line)" stroke-width="1" stroke-dasharray="3 4" />
+      <path id="area" d="" fill="url(#pg)" />
+      <path id="line" d="" fill="none" stroke="var(--kg-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+<script>
+const TARGETS = [
+  { name: 'CLOUDFLARE', url: 'https://1.1.1.1/cdn-cgi/trace' },
+  { name: 'GITHUB',     url: 'https://api.github.com/zen' },
+  { name: 'GOOGLE',     url: 'https://www.gstatic.com/generate_204' }
+];
+let tIdx = 0;
+const hist = new Array(28).fill(18);
+let isVisible = true;
+
+const targetBtn = document.getElementById('targetBtn');
+const msVal = document.getElementById('msVal');
+const jitLbl = document.getElementById('jitLbl');
+const area = document.getElementById('area');
+const line = document.getElementById('line');
+
+function draw() {
+  const w = 332, h = 56;
+  const maxV = Math.max(40, ...hist);
+  const step = w / (hist.length - 1);
+  let d = '';
+  hist.forEach((v, i) => {
+    const x = (i * step).toFixed(1);
+    const y = (h - 4 - (Math.min(maxV, Math.max(0, v)) / maxV) * (h - 10)).toFixed(1);
+    d += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+  });
+  line.setAttribute('d', d);
+  area.setAttribute('d', `${d} L ${w} ${h} L 0 ${h} Z`);
+
+  const avg = Math.round(hist.reduce((a, b) => a + b, 0) / hist.length);
+  let jSum = 0;
+  for (let i = 1; i < hist.length; i++) jSum += Math.abs(hist[i] - hist[i - 1]);
+  const jit = (jSum / (hist.length - 1)).toFixed(1);
+  jitLbl.textContent = `JITTER ${jit} ms · AVG ${avg} ms`;
+}
+
+async function ping() {
+  const t = TARGETS[tIdx % TARGETS.length];
+  targetBtn.textContent = t.name;
+  const t0 = performance.now();
+  try {
+    if (window.kagami && window.kagami.httpGet) {
+      const r = await window.kagami.httpGet(t.url);
+      if (r && r.preview_ms) {
+        msVal.textContent = String(r.preview_ms);
+        draw();
+        return;
+      }
+    } else {
+      await fetch(t.url, { mode: 'no-cors' });
+    }
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    msVal.textContent = String(ms);
+    hist.push(ms); hist.shift();
+    draw();
+  } catch {
+    msVal.textContent = 'ERR';
+  }
+}
+
+targetBtn.addEventListener('click', async () => {
+  tIdx = (tIdx + 1) % TARGETS.length;
+  try { await window.kagami.storage.set('tIdx', tIdx); } catch {}
+  ping();
+});
+window.addEventListener('kagami:visibility', (e) => { isVisible = !(e.detail && e.detail.visible === false); });
+
+async function init() {
+  if (window.__kagamiPreview) {
+    const seq = [14,15,16,14,17,19,15,14,16,18,22,19,16,15,14,15,16,18,17,15,14,16,15,14,17,16,15,14];
+    seq.forEach((v, i) => hist[i] = v);
+  }
+  try {
+    const saved = await window.kagami.storage.get('tIdx');
+    if (Number.isInteger(saved)) tIdx = saved;
+  } catch {}
+  draw();
+  ping();
+  setInterval(() => { if (isVisible) ping(); }, 5000);
+}
+init();
+</script>
+</body>
+</html>

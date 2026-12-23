@@ -1,0 +1,16 @@
+id = "ping-monitor"
+name = "Live Latency & Jitter"
+x = 120
+y = 120
+width = 360
+height = 172
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = true
+storage = true
+shell = []

@@ -1,0 +1,8 @@
+{
+  "category": "ricing",
+  "category_label": "Ricing & Ästhetik",
+  "description": "Astronomischer Sonnenbogen (100 % lokal berechnet) mit aktuellem Sonnenstand, Tageslänge und Goldener Stunde.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["sun", "daylight", "astronomy", "minimal", "offline"]
+}

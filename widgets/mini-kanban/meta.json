@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Kompaktes 3-Spalten-Desktop-Board (TODO · DOING · DONE) mit Inline-Add, 1-Klick-Weiterschieben und lokalem Speicher.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["kanban", "tasks", "board", "workflow", "offline"]
+}

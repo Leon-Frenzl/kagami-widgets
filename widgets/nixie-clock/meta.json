@@ -1,0 +1,8 @@
+{
+  "category": "ricing",
+  "category_label": "Ricing & Ästhetik",
+  "description": "Retro-Nixie-Röhren-Uhr mit glühenden Ziffern in Glaszylindern, feinem Anoden-Gitter und warmem Kathoden-Glow.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["clock", "nixie", "retro", "tubes", "offline"]
+}
