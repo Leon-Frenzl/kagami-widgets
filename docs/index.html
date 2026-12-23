@@ -3,38 +3,108 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Kagami Widget Library</title>
+<title>Kagami Widget Library — 60 Frameless Windows Widgets</title>
+<meta name="description" content="Official SHA256-verified widget catalog for Kagami: 60 frameless Windows 11 desktop widgets across Productivity, Ricing & Aesthetics, and Dev & Live Data." />
 <style>
   :root {
-    --bg: #0c0e14;
-    --surface: #141822;
-    --border: rgba(255,255,255,0.1);
-    --text: #f3f5fa;
-    --muted: #98a2b3;
-    --accent: #6ea8fe;
+    --bg: #0c070a;
+    --surface: rgba(24, 14, 19, 0.78);
+    --surface-hi: rgba(34, 19, 27, 0.90);
+    --border: rgba(255, 255, 255, 0.10);
+    --border-hi: rgba(242, 124, 157, 0.45);
+    --text: #f7f3f5;
+    --muted: rgba(247, 243, 245, 0.62);
+    --accent: #f27c9d;
+    --accent-2: #fb9ab5;
+    --accent-glow: rgba(242, 124, 157, 0.25);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 14% 8%, rgba(168, 38, 76, 0.28), transparent 42%),
+      radial-gradient(circle at 86% 14%, rgba(108, 22, 52, 0.22), transparent 40%),
+      var(--bg);
     color: var(--text);
-    font-family: "Inter", "Segoe UI Variable", system-ui, sans-serif;
+    font-family: "Inter", "Segoe UI Variable Display", system-ui, sans-serif;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 72px; }
-  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 32px; }
-  h1 { margin: 0; font-size: 32px; letter-spacing: -0.6px; }
-  .lead { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 24px 80px; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .lead {
+    margin: 10px 0 0;
+    max-width: 640px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  }
+  .btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+  .btn.primary {
+    background: var(--accent);
+    color: #160910;
+    border-color: transparent;
+    box-shadow: 0 8px 24px var(--accent-glow);
+  }
+  .btn.primary:hover { background: var(--accent-2); }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
   input[type="search"] {
     flex: 1;
-    min-width: 220px;
+    min-width: 240px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 10px 14px;
     color: var(--text);
     font-size: 14px;
+    font-family: inherit;
     outline: none;
   }
   input[type="search"]:focus { border-color: var(--accent); }
@@ -46,26 +116,75 @@
     border-radius: 99px;
     padding: 7px 14px;
     font-size: 12.5px;
+    font-family: inherit;
     cursor: pointer;
+    transition: border-color 0.14s, color 0.14s, background 0.14s;
   }
-  .pill.active { background: var(--accent); color: #0a0d14; border-color: transparent; font-weight: 600; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .pill:hover { border-color: var(--border-hi); color: var(--text); }
+  .pill.active { background: var(--accent); color: #160910; border-color: transparent; font-weight: 700; }
+
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+  }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+  }
+  .card:hover {
+    border-color: var(--border-hi);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .preview-wrap {
+    position: relative;
+    cursor: zoom-in;
+    overflow: hidden;
+    background: #1b0a12;
+    border-bottom: 1px solid var(--border);
   }
   .preview {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     display: block;
-    border-bottom: 1px solid var(--border);
-    background: #1b0a12;
+    transition: transform 0.25s ease;
+  }
+  .card:hover .preview { transform: scale(1.02); }
+  .starter-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: rgba(14, 7, 11, 0.78);
+    border: 1px solid var(--border-hi);
+    color: var(--accent-2);
+    backdrop-filter: blur(8px);
   }
   .card-body {
     padding: 16px 18px 18px;
@@ -76,81 +195,194 @@
     gap: 12px;
   }
   .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .card h2 { margin: 0; font-size: 16px; }
-  .cat { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
-  .desc { margin: 0; color: var(--muted); font-size: 13px; }
+  .card h2 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
+  .cat {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .desc { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
   .badges { display: flex; flex-wrap: wrap; gap: 6px; }
   .badge {
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--muted);
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 2px 7px;
     font-family: ui-monospace, Consolas, monospace;
   }
-  .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
-  .size { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .size { font-size: 11px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
   .dl {
     text-decoration: none;
-    background: rgba(110,168,254,0.14);
-    color: var(--accent);
-    border: 1px solid rgba(110,168,254,0.35);
+    background: rgba(242, 124, 157, 0.14);
+    color: var(--accent-2);
+    border: 1px solid rgba(242, 124, 157, 0.35);
     border-radius: 8px;
     padding: 6px 12px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
+    transition: background 0.14s, color 0.14s;
   }
-  .dl:hover { background: var(--accent); color: #0a0d14; }
+  .dl:hover { background: var(--accent); color: #160910; }
+
+  dialog#lightbox {
+    border: 1px solid var(--border-hi);
+    border-radius: 16px;
+    background: #140a10;
+    color: var(--text);
+    padding: 16px;
+    max-width: min(900px, 92vw);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+  }
+  dialog#lightbox::backdrop { background: rgba(5, 2, 4, 0.78); backdrop-filter: blur(8px); }
+  .lb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .lb-img { width: 100%; border-radius: 10px; display: block; border: 1px solid var(--border); }
+  .lb-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .close-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .close-btn:hover { border-color: var(--accent); color: var(--accent); }
+  footer {
+    margin-top: 52px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent-2); text-decoration: none; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
+        <div class="eyebrow">KAGAMI · 鏡 · OFFICIAL CATALOG</div>
         <h1>Kagami Widget Library</h1>
-        <p class="lead">Offizielle &amp; Community-Widgets für Kagami — direkt im Studio unter <strong>Entdecken</strong> oder als <code>.kgwidget</code> installierbar.</p>
+        <p class="lead">SHA256-geprüfte, rahmenlose Desktop-Widgets mit automatischem Wallpaper-Theme-Sync und Default-Deny-Sicherheit (<code>permissions.shell = []</code>). Direkt per 1-Klick im Kagami Studio unter <strong>Entdecken</strong> installierbar.</p>
       </div>
-      <a class="dl" href="https://github.com/Leon-Frenzl/kagami/releases/latest">Kagami laden</a>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/Leon-Frenzl/kagami/releases/latest">Kagami laden</a>
+        <a class="btn" href="https://github.com/Leon-Frenzl/kagami-widgets">GitHub Repo</a>
+      </div>
     </header>
 
     <div class="toolbar">
-      <input id="search" type="search" placeholder="Widgets durchsuchen (Name, Tag, Funktion)…" />
+      <input id="search" type="search" placeholder="Widgets durchsuchen (Name, Tag, ID, Funktion)…" aria-label="Widgets durchsuchen" />
       <div class="pills" id="pills">
         <button class="pill active" data-cat="all">Alle</button>
+        <button class="pill" data-cat="starter">Starter-Pack</button>
         <button class="pill" data-cat="productivity">Produktivität</button>
         <button class="pill" data-cat="ricing">Ricing &amp; Ästhetik</button>
         <button class="pill" data-cat="dev">Dev &amp; Live-Daten</button>
       </div>
     </div>
 
+    <div class="meta-bar">
+      <span id="countLbl">Lade Katalog…</span>
+      <span>SHA256-VERIFIZIERT · GPL-3.0</span>
+    </div>
+
     <div class="grid" id="grid"></div>
+
+    <footer>
+      <span>Kagami Widget Library · GPL-3.0-only</span>
+      <span><a href="https://github.com/Leon-Frenzl/kagami">Kagami Core</a> · <a href="https://github.com/Leon-Frenzl/kagami/blob/main/WIDGET_SDK.md">Widget SDK</a> · <a href="https://github.com/Leon-Frenzl/kagami-widgets/blob/main/CONTRIBUTING.md">Widget einreichen</a></span>
+    </footer>
   </div>
+
+  <dialog id="lightbox">
+    <div class="lb-head">
+      <strong id="lbTitle">Widget</strong>
+      <button class="close-btn" id="lbClose" type="button">Schließen</button>
+    </div>
+    <img class="lb-img" id="lbImg" alt="Widget-Vorschau" />
+    <div class="lb-foot">
+      <span id="lbDesc" class="desc"></span>
+      <a class="dl" id="lbDl" href="#">.kgwidget laden</a>
+    </div>
+  </dialog>
+
 <script>
 let allWidgets = [];
 let activeCat = 'all';
+
+const lb = document.getElementById('lightbox');
+const lbTitle = document.getElementById('lbTitle');
+const lbImg = document.getElementById('lbImg');
+const lbDesc = document.getElementById('lbDesc');
+const lbDl = document.getElementById('lbDl');
+
+document.getElementById('lbClose').addEventListener('click', () => lb.close());
+lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+function openLightbox(w) {
+  lbTitle.textContent = `${w.name} (${w.id})`;
+  lbImg.src = w.preview_url;
+  lbImg.alt = w.name;
+  lbDesc.textContent = w.description;
+  lbDl.href = w.download_url;
+  lb.showModal();
+}
 
 function render() {
   const q = document.getElementById('search').value.trim().toLowerCase();
   const grid = document.getElementById('grid');
   const filtered = allWidgets.filter(w => {
-    if (activeCat !== 'all' && w.category !== activeCat) return false;
+    const tags = Array.isArray(w.tags) ? w.tags : [];
+    if (activeCat === 'starter' && !tags.includes('starter')) return false;
+    if (activeCat !== 'all' && activeCat !== 'starter' && w.category !== activeCat) return false;
     if (!q) return true;
-    const hay = `${w.name} ${w.id} ${w.description} ${(w.tags || []).join(' ')}`.toLowerCase();
+    const hay = `${w.name} ${w.id} ${w.description} ${tags.join(' ')}`.toLowerCase();
     return hay.includes(q);
   });
 
+  document.getElementById('countLbl').textContent = `${filtered.length} von ${allWidgets.length} Widgets angezeigt`;
   grid.replaceChildren();
+
   for (const w of filtered) {
     const card = document.createElement('article');
     card.className = 'card';
+    const isStarter = Array.isArray(w.tags) && w.tags.includes('starter');
 
     if (w.preview_url) {
+      const pw = document.createElement('div');
+      pw.className = 'preview-wrap';
+      pw.addEventListener('click', () => openLightbox(w));
       const img = document.createElement('img');
       img.className = 'preview';
       img.src = w.preview_url;
       img.alt = w.name;
       img.loading = 'lazy';
-      card.appendChild(img);
+      pw.appendChild(img);
+      if (isStarter) {
+        const st = document.createElement('span');
+        st.className = 'starter-tag';
+        st.textContent = 'STARTER';
+        pw.appendChild(st);
+      }
+      card.appendChild(pw);
     }
 
     const body = document.createElement('div');
@@ -192,7 +424,7 @@ function render() {
     const dl = document.createElement('a');
     dl.className = 'dl';
     dl.href = w.download_url;
-    dl.textContent = '.kgwidget laden';
+    dl.textContent = '.kgwidget';
     foot.append(sz, dl);
 
     body.append(top, desc, badges, foot);
