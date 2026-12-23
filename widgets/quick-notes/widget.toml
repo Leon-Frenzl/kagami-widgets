@@ -1,0 +1,16 @@
+id = "quick-notes"
+name = "Quick Notes"
+x = 80
+y = 420
+width = 340
+height = 220
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = false
+storage = true
+shell = []

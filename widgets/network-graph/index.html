@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: grab;
+  }
+  .card:active { cursor: grabbing; }
+  .top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pair {
+    display: flex;
+    gap: 18px;
+  }
+  .metric { display: flex; flex-direction: column; gap: 2px; }
+  .m-lbl {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--df-fg-muted);
+  }
+  .m-lbl.down { color: var(--df-accent); }
+  .m-val {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.6px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 10px var(--df-shadow);
+  }
+  .scale-tag {
+    font-size: 10px;
+    color: var(--df-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  svg {
+    width: 100%;
+    height: 76px;
+    display: block;
+    overflow: visible;
+  }
+</style>
+</head>
+<body>
+  <div class="card" data-deskforge-drag>
+    <div class="top">
+      <div class="pair">
+        <div class="metric">
+          <span class="m-lbl down">↓ DOWNLOAD</span>
+          <span class="m-val" id="rxVal">0 KB/s</span>
+        </div>
+        <div class="metric">
+          <span class="m-lbl">↑ UPLOAD</span>
+          <span class="m-val" id="txVal">0 KB/s</span>
+        </div>
+      </div>
+      <span class="scale-tag" id="peakTag">PEAK 0 KB/s</span>
+    </div>
+
+    <svg id="netSvg" viewBox="0 0 352 76" shape-rendering="geometricPrecision">
+      <defs>
+        <linearGradient id="rxGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--df-accent)" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="var(--df-accent)" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <line x1="0" y1="38" x2="352" y2="38" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
+      <path id="rxArea" d="" fill="url(#rxGrad)" />
+      <path id="rxLine" d="" fill="none" stroke="var(--df-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="txLine" d="" fill="none" stroke="var(--df-fg-muted)" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="round" />
+    </svg>
+  </div>
+<script>
+const rxVal = document.getElementById('rxVal');
+const txVal = document.getElementById('txVal');
+const peakTag = document.getElementById('peakTag');
+const svg = document.getElementById('netSvg');
+const rxArea = document.getElementById('rxArea');
+const rxLine = document.getElementById('rxLine');
+const txLine = document.getElementById('txLine');
+
+const LEN = 48;
+const rxHist = new Array(LEN).fill(0);
+const txHist = new Array(LEN).fill(0);
+let isVisible = true;
+
+function fmtRate(kbps) {
+  if (kbps >= 1024) return `${(kbps / 1024).toFixed(1)} MB/s`;
+  return `${Math.round(kbps)} KB/s`;
+}
+
+function buildPath(arr, maxV, w, h) {
+  const step = w / (arr.length - 1);
+  let d = '';
+  arr.forEach((v, i) => {
+    const x = (i * step).toFixed(2);
+    const y = (h - 4 - (Math.min(maxV, Math.max(0, v)) / maxV) * (h - 10)).toFixed(2);
+    d += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+  });
+  return d;
+}
+
+function draw() {
+  const w = Math.max(120, Math.round(svg.clientWidth || 352));
+  const h = Math.max(40, Math.round(svg.clientHeight || 76));
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+  const maxV = Math.max(64, ...rxHist, ...txHist);
+  peakTag.textContent = `PEAK ${fmtRate(Math.max(...rxHist, ...txHist))}`;
+
+  const dRx = buildPath(rxHist, maxV, w, h);
+  const dTx = buildPath(txHist, maxV, w, h);
+  rxLine.setAttribute('d', dRx);
+  rxArea.setAttribute('d', `${dRx} L ${w} ${h} L 0 ${h} Z`);
+  txLine.setAttribute('d', dTx);
+}
+
+async function poll() {
+  try {
+    const s = await window.deskforge.getSystemStats();
+    const rx = Number(s.net_rx_kbps) || 0;
+    const tx = Number(s.net_tx_kbps) || 0;
+    rxVal.textContent = fmtRate(rx);
+    txVal.textContent = fmtRate(tx);
+    rxHist.push(rx); rxHist.shift();
+    txHist.push(tx); txHist.shift();
+    draw();
+  } catch {}
+}
+
+window.addEventListener('resize', draw);
+window.addEventListener('deskforge:visibility', (e) => {
+  isVisible = !(e.detail && e.detail.visible === false);
+  if (isVisible) poll();
+});
+
+draw();
+poll();
+setInterval(() => { if (isVisible) poll(); }, 1000);
+</script>
+</body>
+</html>

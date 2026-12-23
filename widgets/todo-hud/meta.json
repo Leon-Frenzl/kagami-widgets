@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Präzise Desktop-Checkliste mit Fortschrittsbalken, Inline-Eingabe und lokaler Speicherung.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["todo", "tasks", "checklist", "offline"]
+}

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    cursor: grab;
+  }
+  .card:active { cursor: grabbing; }
+  .line-main {
+    background: transparent;
+    border: none;
+    outline: none;
+    text-align: center;
+    width: 100%;
+    color: var(--df-fg);
+    font-family: inherit;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 3px 16px var(--df-shadow);
+    user-select: text;
+  }
+  .card.editorial .line-main {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    text-transform: none;
+    font-size: 34px;
+  }
+  .card.minimal .line-main {
+    font-weight: 300;
+    letter-spacing: 8px;
+    font-size: 26px;
+  }
+  .sub-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .rule {
+    width: 26px;
+    height: 1px;
+    background: var(--df-accent);
+    opacity: 0.8;
+  }
+  .line-sub {
+    background: transparent;
+    border: none;
+    outline: none;
+    text-align: center;
+    color: var(--df-fg-muted);
+    font-family: inherit;
+    font-size: 10.5px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    min-width: 120px;
+    max-width: 320px;
+    user-select: text;
+  }
+  .style-btn {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    opacity: 0;
+    background: transparent;
+    border: 1px solid var(--df-line);
+    border-radius: 5px;
+    color: var(--df-fg-muted);
+    font-family: inherit;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    cursor: pointer;
+    transition: opacity 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .card:hover .style-btn { opacity: 1; }
+  .style-btn:hover { border-color: var(--df-accent); color: var(--df-accent); }
+</style>
+</head>
+<body>
+  <div class="card" id="card" data-deskforge-drag>
+    <button class="style-btn" id="styleBtn" title="Typografie-Stil wechseln">MONO</button>
+    <input id="mainText" class="line-main" value="LESS BUT BETTER" aria-label="Haupttitel" maxlength="48" />
+    <div class="sub-row">
+      <span class="rule"></span>
+      <input id="subText" class="line-sub" value="DIETER RAMS · FOCUS MODE" aria-label="Untertitel" maxlength="64" />
+      <span class="rule"></span>
+    </div>
+  </div>
+<script>
+const STYLES = ['mono', 'editorial', 'minimal'];
+const card = document.getElementById('card');
+const styleBtn = document.getElementById('styleBtn');
+const mainText = document.getElementById('mainText');
+const subText = document.getElementById('subText');
+
+let styleIdx = 0;
+let saveTimer = null;
+
+function applyStyle() {
+  const s = STYLES[styleIdx % STYLES.length];
+  card.classList.remove('editorial', 'minimal');
+  if (s !== 'mono') card.classList.add(s);
+  styleBtn.textContent = s.toUpperCase();
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      await window.deskforge.storage.set('banner', {
+        main: mainText.value,
+        sub: subText.value,
+        styleIdx,
+      });
+    } catch {}
+  }, 300);
+}
+
+mainText.addEventListener('input', scheduleSave);
+subText.addEventListener('input', scheduleSave);
+styleBtn.addEventListener('click', () => {
+  styleIdx = (styleIdx + 1) % STYLES.length;
+  applyStyle();
+  scheduleSave();
+});
+
+async function init() {
+  try {
+    const saved = await window.deskforge.storage.get('banner');
+    if (saved && typeof saved === 'object') {
+      if (typeof saved.main === 'string') mainText.value = saved.main;
+      if (typeof saved.sub === 'string') subText.value = saved.sub;
+      if (Number.isInteger(saved.styleIdx)) styleIdx = saved.styleIdx;
+    }
+  } catch {}
+  applyStyle();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: grab;
+  }
+  .head:active { cursor: grabbing; }
+  .zones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .zone {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid var(--df-line);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .zone:hover { border-top-color: var(--df-accent); }
+  .z-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--df-fg-muted);
+  }
+  .day-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--df-fg-muted);
+  }
+  .day-dot.day {
+    background: var(--df-accent);
+    box-shadow: 0 0 8px var(--df-accent-glow);
+  }
+  .z-time {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 10px var(--df-shadow);
+  }
+  .z-sub {
+    font-size: 10px;
+    color: var(--df-fg-muted);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-deskforge-drag>
+      <span class="df-title">WORLD CLOCK</span>
+      <span class="df-meta" id="hint">KLICK = STADT WECHSELN</span>
+    </div>
+    <div class="zones" id="zones"></div>
+  </div>
+<script>
+const PRESETS = [
+  { code: 'BER', tz: 'Europe/Berlin' },
+  { code: 'LON', tz: 'Europe/London' },
+  { code: 'NYC', tz: 'America/New_York' },
+  { code: 'SFO', tz: 'America/Los_Angeles' },
+  { code: 'TYO', tz: 'Asia/Tokyo' },
+  { code: 'SIN', tz: 'Asia/Singapore' },
+  { code: 'SYD', tz: 'Australia/Sydney' },
+  { code: 'DXB', tz: 'Asia/Dubai' },
+  { code: 'UTC', tz: 'UTC' },
+];
+
+let slots = [0, 2, 4]; // BER, NYC, TYO
+const zonesEl = document.getElementById('zones');
+let timer = null;
+
+function formatZone(preset, now) {
+  const timeFmt = new Intl.DateTimeFormat('de-DE', {
+    timeZone: preset.tz,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+  const dateFmt = new Intl.DateTimeFormat('de-DE', {
+    timeZone: preset.tz,
+    weekday: 'short',
+    day: '2-digit',
+    month: '2-digit',
+  });
+  const hourStr = new Intl.DateTimeFormat('en-US', {
+    timeZone: preset.tz,
+    hour: '2-digit',
+    hour12: false,
+  }).format(now);
+  const hour = parseInt(hourStr, 10) || 0;
+  return {
+    time: timeFmt.format(now),
+    date: dateFmt.format(now).replace(',', ''),
+    isDay: hour >= 7 && hour < 19,
+  };
+}
+
+function render() {
+  const now = new Date();
+  zonesEl.replaceChildren();
+  slots.forEach((presetIdx, slotPos) => {
+    const preset = PRESETS[presetIdx % PRESETS.length];
+    const info = formatZone(preset, now);
+
+    const card = document.createElement('div');
+    card.className = 'zone';
+    card.title = `${preset.tz} — Klicken zum Wechseln`;
+    card.addEventListener('click', async () => {
+      slots[slotPos] = (slots[slotPos] + 1) % PRESETS.length;
+      render();
+      try { await window.deskforge.storage.set('slots', slots); } catch {}
+    });
+
+    const top = document.createElement('div');
+    top.className = 'z-top';
+    const code = document.createElement('span');
+    code.textContent = preset.code;
+    const dot = document.createElement('span');
+    dot.className = 'day-dot' + (info.isDay ? ' day' : '');
+    top.append(code, dot);
+
+    const time = document.createElement('div');
+    time.className = 'z-time';
+    time.textContent = info.time;
+
+    const sub = document.createElement('div');
+    sub.className = 'z-sub';
+    sub.textContent = info.date;
+
+    card.append(top, time, sub);
+    zonesEl.appendChild(card);
+  });
+}
+
+function startLoop() {
+  clearInterval(timer);
+  render();
+  timer = setInterval(render, 5000);
+}
+
+window.addEventListener('deskforge:visibility', (e) => {
+  if (e.detail && e.detail.visible === false) clearInterval(timer);
+  else startLoop();
+});
+
+async function init() {
+  try {
+    const saved = await window.deskforge.storage.get('slots');
+    if (Array.isArray(saved) && saved.length === 3 && saved.every(n => Number.isInteger(n))) {
+      slots = saved;
+    }
+  } catch {}
+  startLoop();
+}
+init();
+</script>
+</body>
+</html>

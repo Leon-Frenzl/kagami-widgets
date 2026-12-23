@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .frame {
+    position: relative;
+    flex: 1;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--df-line);
+    background: var(--df-surface);
+    box-shadow: 0 10px 26px var(--df-shadow);
+    display: grid;
+    place-items: center;
+    cursor: grab;
+  }
+  .frame:active { cursor: grabbing; }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  .frame img.has-src { display: block; }
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    padding: 18px;
+    color: var(--df-fg-muted);
+    font-size: 11px;
+  }
+  .pick-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    opacity: 0;
+    background: rgba(10, 12, 18, 0.72);
+    border: 1px solid var(--df-line);
+    color: var(--df-fg);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.15s, border-color 0.15s;
+  }
+  .frame:hover .pick-btn, .frame.empty .pick-btn { opacity: 1; }
+  .pick-btn:hover { border-color: var(--df-accent); color: var(--df-accent); }
+  .caption {
+    background: transparent;
+    border: none;
+    outline: none;
+    text-align: center;
+    color: var(--df-fg-muted);
+    font-family: inherit;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    width: 100%;
+    user-select: text;
+    text-shadow: 0 1px 6px var(--df-shadow);
+  }
+  #fileIn { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="frame empty" id="frame" data-deskforge-drag>
+      <img id="imgEl" alt="Foto-Vorschau" />
+      <div class="placeholder" id="placeholder">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Bild wählen (max. 2 MB)</span>
+      </div>
+      <button class="pick-btn" id="pickBtn" type="button">BILD</button>
+    </div>
+    <input id="caption" class="caption" value="MEMORY · 2026" maxlength="40" aria-label="Bildunterschrift" />
+    <input id="fileIn" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+  </div>
+<script>
+const frame = document.getElementById('frame');
+const imgEl = document.getElementById('imgEl');
+const placeholder = document.getElementById('placeholder');
+const pickBtn = document.getElementById('pickBtn');
+const fileIn = document.getElementById('fileIn');
+const caption = document.getElementById('caption');
+
+let saveTimer = null;
+
+function setImage(dataUrl) {
+  if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+    imgEl.src = dataUrl;
+    imgEl.classList.add('has-src');
+    placeholder.style.display = 'none';
+    frame.classList.remove('empty');
+  }
+}
+
+pickBtn.addEventListener('click', () => fileIn.click());
+fileIn.addEventListener('change', () => {
+  const file = fileIn.files && fileIn.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    placeholder.querySelector('span').textContent = 'Datei zu groß (max. 2 MB)';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = async () => {
+    if (typeof reader.result === 'string' && reader.result.startsWith('data:image/')) {
+      setImage(reader.result);
+      try { await window.deskforge.storage.set('image', reader.result); } catch {}
+    }
+  };
+  reader.readAsDataURL(file);
+});
+
+caption.addEventListener('input', () => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try { await window.deskforge.storage.set('caption', caption.value); } catch {}
+  }, 300);
+});
+
+async function init() {
+  try {
+    const img = await window.deskforge.storage.get('image');
+    const cap = await window.deskforge.storage.get('caption');
+    if (img) setImage(img);
+    if (typeof cap === 'string') caption.value = cap;
+  } catch {}
+}
+init();
+</script>
+</body>
+</html>

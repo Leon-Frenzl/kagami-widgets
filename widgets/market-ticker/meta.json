@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Live Krypto- & Devisen-Ticker (BTC, ETH, EUR/USD, EUR/GBP) über kostenfreie öffentliche APIs mit Währungsumschalter.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["crypto", "btc", "forex", "market", "http"]
+}

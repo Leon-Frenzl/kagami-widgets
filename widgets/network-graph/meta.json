@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Dual-Channel Live-Netzwerk-Graph für Download & Upload mit dynamischer Autoskalierung und Peak-Anzeige.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["network", "bandwidth", "graph", "system", "offline"]
+}

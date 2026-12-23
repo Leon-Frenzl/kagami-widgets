@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Minimalistisches, rahmenloses Desktop-Scratchpad mit automatischer Speicherung und Wort-/Zeichenzähler.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["notes", "scratchpad", "markdown", "offline"]
+}

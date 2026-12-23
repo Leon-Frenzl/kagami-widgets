@@ -1,0 +1,16 @@
+id = "banner-hud"
+name = "Typography Banner"
+x = 700
+y = 60
+width = 520
+height = 118
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = false
+storage = true
+shell = []

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .wrap {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    cursor: grab;
+  }
+  .wrap:active { cursor: grabbing; }
+  svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 6px 16px var(--df-shadow));
+  }
+  .ring {
+    fill: none;
+    stroke: var(--df-line);
+    stroke-width: 1.5;
+  }
+  .tick-min { stroke: var(--df-fg-muted); stroke-width: 1.2; stroke-linecap: round; }
+  .tick-hr { stroke: var(--df-fg); stroke-width: 3; stroke-linecap: round; }
+  .hand-hr { stroke: var(--df-fg); stroke-width: 5; stroke-linecap: round; }
+  .hand-min { stroke: var(--df-fg); stroke-width: 3.4; stroke-linecap: round; }
+  .hand-sec { stroke: var(--df-accent); stroke-width: 1.8; stroke-linecap: round; }
+  .sec-ball { fill: var(--df-accent); }
+  .date-box {
+    fill: none;
+    stroke: var(--df-line);
+    stroke-width: 1;
+  }
+  .date-txt {
+    fill: var(--df-fg-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-anchor: middle;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap" data-deskforge-drag>
+    <svg viewBox="0 0 200 200" aria-label="Analoge Uhr">
+      <circle class="ring" cx="100" cy="100" r="92" />
+      <g id="ticks"></g>
+      <rect class="date-box" x="132" y="92" width="24" height="16" rx="3" />
+      <text class="date-txt" id="dayNum" x="144" y="103">01</text>
+      <g id="hrHand"><line class="hand-hr" x1="100" y1="112" x2="100" y2="52" /></g>
+      <g id="minHand"><line class="hand-min" x1="100" y1="116" x2="100" y2="30" /></g>
+      <g id="secHand">
+        <line class="hand-sec" x1="100" y1="124" x2="100" y2="34" />
+        <circle class="sec-ball" cx="100" cy="36" r="4.5" />
+      </g>
+      <circle cx="100" cy="100" r="4.5" fill="var(--df-fg)" />
+      <circle cx="100" cy="100" r="2" fill="var(--df-accent)" />
+    </svg>
+  </div>
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ticksEl = document.getElementById('ticks');
+const hrHand = document.getElementById('hrHand');
+const minHand = document.getElementById('minHand');
+const secHand = document.getElementById('secHand');
+const dayNum = document.getElementById('dayNum');
+
+for (let i = 0; i < 60; i++) {
+  const isHour = i % 5 === 0;
+  const line = document.createElementNS(SVG_NS, 'line');
+  line.setAttribute('class', isHour ? 'tick-hr' : 'tick-min');
+  line.setAttribute('x1', '100');
+  line.setAttribute('y1', isHour ? '14' : '16');
+  line.setAttribute('x2', '100');
+  line.setAttribute('y2', isHour ? '27' : '21');
+  line.setAttribute('transform', `rotate(${i * 6} 100 100)`);
+  ticksEl.appendChild(line);
+}
+
+let timer = null;
+function update() {
+  const d = new Date();
+  const secs = d.getSeconds();
+  const mins = d.getMinutes() + secs / 60;
+  const hrs = (d.getHours() % 12) + mins / 60;
+
+  hrHand.setAttribute('transform', `rotate(${(hrs * 30).toFixed(2)} 100 100)`);
+  minHand.setAttribute('transform', `rotate(${(mins * 6).toFixed(2)} 100 100)`);
+  secHand.setAttribute('transform', `rotate(${(secs * 6).toFixed(2)} 100 100)`);
+  dayNum.textContent = String(d.getDate()).padStart(2, '0');
+}
+
+function startLoop() {
+  clearInterval(timer);
+  update();
+  timer = setInterval(update, 1000);
+}
+
+window.addEventListener('deskforge:visibility', (e) => {
+  if (e.detail && e.detail.visible === false) clearInterval(timer);
+  else startLoop();
+});
+
+startLoop();
+</script>
+</body>
+</html>

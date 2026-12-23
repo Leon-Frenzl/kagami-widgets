@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: grab;
+  }
+  .card:active { cursor: grabbing; }
+  .rings {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 12px;
+    flex: 1;
+  }
+  .disk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .ring-box {
+    position: relative;
+    width: 78px;
+    height: 78px;
+  }
+  .ring-box svg {
+    width: 78px;
+    height: 78px;
+    transform: rotate(-90deg);
+  }
+  .track {
+    fill: none;
+    stroke: var(--df-line);
+    stroke-width: 5.5;
+  }
+  .arc {
+    fill: none;
+    stroke: var(--df-accent);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease;
+  }
+  .arc.warn { stroke: #f87171; }
+  .center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 2px 8px var(--df-shadow);
+  }
+  .drive {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .pct {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--df-fg-muted);
+  }
+  .free {
+    font-size: 10px;
+    color: var(--df-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+  <div class="card" data-deskforge-drag>
+    <div class="df-head">
+      <span class="df-title">STORAGE</span>
+      <span class="df-meta" id="driveCount">—</span>
+    </div>
+    <div class="rings" id="rings"></div>
+  </div>
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ringsEl = document.getElementById('rings');
+const driveCount = document.getElementById('driveCount');
+const R = 32;
+const CIRC = 2 * Math.PI * R;
+let isVisible = true;
+
+function fmtGb(gb) {
+  if (gb >= 1000) return `${(gb / 1000).toFixed(1)} TB`;
+  return `${Math.round(gb)} GB`;
+}
+
+function render(disks) {
+  const list = (disks || []).slice(0, 4);
+  driveCount.textContent = `${list.length} LAUFWERK${list.length === 1 ? '' : 'E'}`;
+  ringsEl.replaceChildren();
+
+  for (const d of list) {
+    const total = Number(d.total_gb) || 0;
+    const used = Number(d.used_gb) || 0;
+    const free = Math.max(0, total - used);
+    const pct = total > 0 ? Math.min(100, Math.round((used / total) * 100)) : 0;
+    const offset = CIRC * (1 - pct / 100);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'disk';
+
+    const box = document.createElement('div');
+    box.className = 'ring-box';
+
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 78 78');
+
+    const track = document.createElementNS(SVG_NS, 'circle');
+    track.setAttribute('class', 'track');
+    track.setAttribute('cx', '39');
+    track.setAttribute('cy', '39');
+    track.setAttribute('r', String(R));
+
+    const arc = document.createElementNS(SVG_NS, 'circle');
+    arc.setAttribute('class', 'arc' + (pct >= 88 ? ' warn' : ''));
+    arc.setAttribute('cx', '39');
+    arc.setAttribute('cy', '39');
+    arc.setAttribute('r', String(R));
+    arc.setAttribute('stroke-dasharray', CIRC.toFixed(2));
+    arc.setAttribute('stroke-dashoffset', offset.toFixed(2));
+
+    svg.append(track, arc);
+
+    const center = document.createElement('div');
+    center.className = 'center';
+    const drive = document.createElement('span');
+    drive.className = 'drive';
+    drive.textContent = String(d.mount || 'C:').replace(/\\+$/, '');
+    const pctEl = document.createElement('span');
+    pctEl.className = 'pct';
+    pctEl.textContent = `${pct}%`;
+    center.append(drive, pctEl);
+
+    box.append(svg, center);
+
+    const freeEl = document.createElement('span');
+    freeEl.className = 'free';
+    freeEl.textContent = `${fmtGb(free)} frei`;
+
+    wrap.append(box, freeEl);
+    ringsEl.appendChild(wrap);
+  }
+}
+
+async function poll() {
+  try {
+    const s = await window.deskforge.getSystemStats();
+    if (s && Array.isArray(s.disks)) render(s.disks);
+  } catch {}
+}
+
+window.addEventListener('deskforge:visibility', (e) => {
+  isVisible = !(e.detail && e.detail.visible === false);
+  if (isVisible) poll();
+});
+
+poll();
+setInterval(() => { if (isVisible) poll(); }, 15000);
+</script>
+</body>
+</html>

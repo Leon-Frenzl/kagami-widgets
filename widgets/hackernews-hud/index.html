@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--df-line);
+    cursor: grab;
+  }
+  .head:active { cursor: grabbing; }
+  .head-r { display: flex; align-items: center; gap: 8px; }
+  .ref-btn {
+    background: transparent;
+    border: none;
+    color: var(--df-fg-muted);
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 0;
+  }
+  .ref-btn:hover { color: var(--df-accent); }
+  .stories {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .story {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--df-fg);
+    padding: 2px 0;
+    transition: color 0.14s;
+  }
+  .story:hover .s-title { color: var(--df-accent); }
+  .rank {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--df-accent);
+    width: 16px;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .s-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .s-title {
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 6px var(--df-shadow);
+  }
+  .s-meta {
+    font-size: 9.5px;
+    color: var(--df-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .status {
+    font-size: 11px;
+    color: var(--df-fg-muted);
+    padding: 12px 0;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-deskforge-drag>
+      <span class="df-title">HACKER NEWS</span>
+      <div class="head-r">
+        <span class="df-meta" id="updatedAt">LÄDT…</span>
+        <button class="ref-btn" id="refBtn" type="button">↻</button>
+      </div>
+    </div>
+    <div class="stories" id="stories">
+      <div class="status">Lade Top-Stories…</div>
+    </div>
+  </div>
+<script>
+const storiesEl = document.getElementById('stories');
+const updatedAt = document.getElementById('updatedAt');
+const refBtn = document.getElementById('refBtn');
+
+async function fetchJson(url) {
+  try {
+    if (window.deskforge && window.deskforge.httpGet) {
+      const resp = await window.deskforge.httpGet(url);
+      if (resp && resp.status >= 200 && resp.status < 300 && resp.body) return JSON.parse(resp.body);
+    }
+  } catch {}
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return await r.json();
+}
+
+function safeHost(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    if (u.protocol === 'https:' || u.protocol === 'http:') return u.hostname.replace(/^www\./, '');
+  } catch {}
+  return 'news.ycombinator.com';
+}
+
+async function loadStories() {
+  updatedAt.textContent = 'LÄDT…';
+  try {
+    const ids = await fetchJson('https://hacker-news.firebaseio.com/v0/topstories.json');
+    if (!Array.isArray(ids)) throw new Error('Unerwartetes Format');
+    const top = ids.slice(0, 5);
+    const items = await Promise.all(
+      top.map(id => fetchJson(`https://hacker-news.firebaseio.com/v0/item/${encodeURIComponent(id)}.json`).catch(() => null))
+    );
+    storiesEl.replaceChildren();
+    let idx = 1;
+    for (const item of items) {
+      if (!item || typeof item.title !== 'string') continue;
+      const row = document.createElement('div');
+      row.className = 'story';
+
+      const rank = document.createElement('span');
+      rank.className = 'rank';
+      rank.textContent = String(idx++).padStart(2, '0');
+
+      const body = document.createElement('div');
+      body.className = 's-body';
+
+      const title = document.createElement('div');
+      title.className = 's-title';
+      title.textContent = item.title;
+      title.title = item.title;
+
+      const meta = document.createElement('div');
+      meta.className = 's-meta';
+      const pts = Number.isFinite(item.score) ? item.score : 0;
+      const cmts = Number.isFinite(item.descendants) ? item.descendants : 0;
+      meta.textContent = `${pts} pts · ${cmts} cmt · ${safeHost(item.url || '')}`;
+
+      body.append(title, meta);
+      row.append(rank, body);
+      storiesEl.appendChild(row);
+    }
+    const now = new Date();
+    updatedAt.textContent = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  } catch {
+    storiesEl.replaceChildren();
+    const err = document.createElement('div');
+    err.className = 'status';
+    err.textContent = 'Keine Verbindung zu Hacker News.';
+    storiesEl.appendChild(err);
+    updatedAt.textContent = 'OFFLINE';
+  }
+}
+
+let isVisible = true;
+refBtn.addEventListener('click', loadStories);
+window.addEventListener('deskforge:visibility', (e) => {
+  isVisible = !(e.detail && e.detail.visible === false);
+});
+
+loadStories();
+setInterval(() => { if (isVisible) loadStories(); }, 15 * 60 * 1000);
+</script>
+</body>
+</html>

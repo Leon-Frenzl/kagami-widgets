@@ -1,0 +1,16 @@
+id = "network-graph"
+name = "Network Throughput"
+x = 460
+y = 700
+width = 380
+height = 170
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = true
+http = false
+storage = false
+shell = []

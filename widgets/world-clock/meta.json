@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Multi-Zeitzonen-Band (BER, NYC, TYO, LON) mit Tag/Nacht-Indikator, Datum und per Klick umschaltbaren Städten.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["clock", "timezone", "world", "offline"]
+}

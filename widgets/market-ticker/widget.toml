@@ -1,0 +1,16 @@
+id = "market-ticker"
+name = "Market & FX Ticker"
+x = 1440
+y = 710
+width = 360
+height = 176
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = true
+storage = true
+shell = []

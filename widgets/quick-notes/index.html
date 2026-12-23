@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--df-line);
+    cursor: grab;
+  }
+  .head:active { cursor: grabbing; }
+  .head-left { display: flex; align-items: center; gap: 8px; }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--df-accent);
+    box-shadow: 0 0 8px var(--df-accent-glow);
+  }
+  .title-edit {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--df-fg);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    width: 150px;
+    user-select: text;
+  }
+  .actions { display: flex; align-items: center; gap: 6px; }
+  .tiny-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--df-fg-muted);
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tiny-btn:hover { color: var(--df-accent); border-color: var(--df-line); }
+  textarea {
+    flex: 1;
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: var(--df-fg);
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.55;
+    user-select: text;
+    text-shadow: 0 1px 6px var(--df-shadow);
+    scrollbar-width: thin;
+  }
+  textarea::placeholder { color: var(--df-fg-muted); }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    color: var(--df-fg-muted);
+    cursor: grab;
+  }
+  .saved-ok { color: var(--df-accent); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-deskforge-drag>
+      <div class="head-left">
+        <span class="dot"></span>
+        <input id="noteTitle" class="title-edit" value="QUICK NOTES" aria-label="Notiztitel" />
+      </div>
+      <div class="actions">
+        <button class="tiny-btn" id="clearBtn" title="Notiz leeren">CLEAR</button>
+      </div>
+    </div>
+    <textarea id="noteBody" placeholder="Gedanken, Snippets oder Links einfach lostippen…" spellcheck="false"></textarea>
+    <div class="foot" data-deskforge-drag>
+      <span id="counter">0 WÖRTER · 0 ZEICHEN</span>
+      <span id="saveState">BEREIT</span>
+    </div>
+  </div>
+<script>
+const titleEl = document.getElementById('noteTitle');
+const bodyEl = document.getElementById('noteBody');
+const counterEl = document.getElementById('counter');
+const saveStateEl = document.getElementById('saveState');
+const clearBtn = document.getElementById('clearBtn');
+
+let saveTimer = null;
+
+function updateStats() {
+  const txt = bodyEl.value;
+  const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+  counterEl.textContent = `${words} WÖRTER · ${txt.length} ZEICHEN`;
+}
+
+function scheduleSave() {
+  updateStats();
+  saveStateEl.textContent = 'SPEICHERT…';
+  saveStateEl.className = '';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      await window.deskforge.storage.set('title', titleEl.value.trim() || 'QUICK NOTES');
+      await window.deskforge.storage.set('body', bodyEl.value);
+      saveStateEl.textContent = 'GESPEICHERT';
+      saveStateEl.className = 'saved-ok';
+    } catch {
+      saveStateEl.textContent = 'FEHLER';
+    }
+  }, 320);
+}
+
+titleEl.addEventListener('input', scheduleSave);
+bodyEl.addEventListener('input', scheduleSave);
+clearBtn.addEventListener('click', () => {
+  bodyEl.value = '';
+  scheduleSave();
+  bodyEl.focus();
+});
+
+async function init() {
+  try {
+    const savedTitle = await window.deskforge.storage.get('title');
+    const savedBody = await window.deskforge.storage.get('body');
+    if (typeof savedTitle === 'string' && savedTitle.trim()) titleEl.value = savedTitle;
+    if (typeof savedBody === 'string') bodyEl.value = savedBody;
+  } catch {}
+  updateStats();
+}
+init();
+</script>
+</body>
+</html>

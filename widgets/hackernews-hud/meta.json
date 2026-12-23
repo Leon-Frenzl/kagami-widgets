@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Top-5 Hacker News Tech-Headlines live mit Punkten, Kommentaren und automatischem 15-Minuten-Refresh.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["news", "hackernews", "dev", "tech", "http"]
+}

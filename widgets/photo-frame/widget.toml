@@ -1,0 +1,16 @@
+id = "photo-frame"
+name = "Photo Frame"
+x = 1480
+y = 700
+width = 260
+height = 300
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = false
+storage = true
+shell = []

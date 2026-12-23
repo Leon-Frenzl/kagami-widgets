@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Radiale SVG-Speicher-Ringe für alle Windows-Laufwerke mit Belegung in Prozent und freiem Speicherplatz.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["disk", "storage", "drives", "system", "offline"]
+}

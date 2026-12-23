@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Event- & Deadline-Countdown (Tage, Stunden, Minuten, Sekunden) mit Fortschrittsbalken und Inline-Editor.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["countdown", "deadline", "timer", "offline"]
+}

@@ -1,0 +1,33 @@
+name: Validate Widget Catalog
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifests, permissions, and packaging
+        shell: pwsh
+        run: |
+          .\scripts\build-catalog.ps1 -CheckOnly
+          $reg = Get-Content registry.json -Raw | ConvertFrom-Json
+          foreach ($w in $reg.widgets) {
+            $pkg = Join-Path "dist" "$($w.id).dfwidget"
+            if (-not (Test-Path $pkg)) {
+              throw "Missing packaged artifact: $pkg (run scripts/build-catalog.ps1)"
+            }
+            $actual = (Get-FileHash $pkg -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne $w.sha256) {
+              throw "SHA256 mismatch for $($w.id): registry=$($w.sha256) actual=$actual"
+            }
+          }
+          Write-Host "All $($reg.widgets.Count) catalog packages match registry.json SHA256 digests."

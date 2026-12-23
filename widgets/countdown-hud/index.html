@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: grab;
+  }
+  .head:active { cursor: grabbing; }
+  .edit-btn {
+    background: transparent;
+    border: none;
+    color: var(--df-fg-muted);
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 0;
+  }
+  .edit-btn:hover { color: var(--df-accent); }
+  .digits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    cursor: grab;
+  }
+  .cell { display: flex; flex-direction: column; gap: 3px; }
+  .num {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -1.2px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 10px var(--df-shadow);
+  }
+  .num.accent { color: var(--df-accent); }
+  .lbl {
+    font-size: 9.5px;
+    letter-spacing: 1.4px;
+    color: var(--df-fg-muted);
+    text-transform: uppercase;
+  }
+  .editor {
+    display: none;
+    gap: 6px;
+    align-items: center;
+  }
+  .editor.show { display: flex; }
+  .ed-in {
+    background: var(--df-surface);
+    border: 1px solid var(--df-line);
+    color: var(--df-fg);
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+    user-select: text;
+  }
+  .ed-in:focus { border-color: var(--df-accent); }
+  .ed-title { flex: 1; min-width: 80px; }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--df-fg-muted);
+    cursor: grab;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-deskforge-drag>
+      <span class="df-title" id="evTitle">NEUJAHR 2027</span>
+      <button class="edit-btn" id="toggleEdit">BEARBEITEN</button>
+    </div>
+
+    <div class="editor" id="editor">
+      <input id="inTitle" class="ed-in ed-title" placeholder="Event-Titel" maxlength="40" />
+      <input id="inDate" class="ed-in" type="date" />
+      <button class="df-btn" id="saveEd">OK</button>
+    </div>
+
+    <div class="digits" id="digits" data-deskforge-drag>
+      <div class="cell"><span class="num accent" id="dDays">00</span><span class="lbl">TAGE</span></div>
+      <div class="cell"><span class="num" id="dHours">00</span><span class="lbl">STD</span></div>
+      <div class="cell"><span class="num" id="dMins">00</span><span class="lbl">MIN</span></div>
+      <div class="cell"><span class="num" id="dSecs">00</span><span class="lbl">SEK</span></div>
+    </div>
+
+    <div>
+      <div class="df-bar"><div class="df-bar-fill" id="barFill"></div></div>
+      <div class="foot" style="margin-top:5px;" data-deskforge-drag>
+        <span id="targetLabel">ZIEL: 01.01.2027</span>
+        <span id="pctLabel">0%</span>
+      </div>
+    </div>
+  </div>
+<script>
+const evTitle = document.getElementById('evTitle');
+const toggleEdit = document.getElementById('toggleEdit');
+const editor = document.getElementById('editor');
+const inTitle = document.getElementById('inTitle');
+const inDate = document.getElementById('inDate');
+const saveEd = document.getElementById('saveEd');
+const dDays = document.getElementById('dDays');
+const dHours = document.getElementById('dHours');
+const dMins = document.getElementById('dMins');
+const dSecs = document.getElementById('dSecs');
+const barFill = document.getElementById('barFill');
+const targetLabel = document.getElementById('targetLabel');
+const pctLabel = document.getElementById('pctLabel');
+
+let cfg = {
+  title: 'NEUJAHR 2027',
+  targetIso: '2027-01-01',
+  startTs: Date.now() - 1000 * 86400 * 30,
+};
+let timer = null;
+
+function pad(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+function tick() {
+  const targetMs = new Date(`${cfg.targetIso}T00:00:00`).getTime();
+  if (!Number.isFinite(targetMs)) return;
+  const now = Date.now();
+  const diff = Math.max(0, targetMs - now);
+  const totalSecs = Math.floor(diff / 1000);
+  const days = Math.floor(totalSecs / 86400);
+  const hours = Math.floor((totalSecs % 86400) / 3600);
+  const mins = Math.floor((totalSecs % 3600) / 60);
+  const secs = totalSecs % 60;
+
+  dDays.textContent = String(days).padStart(2, '0');
+  dHours.textContent = pad(hours);
+  dMins.textContent = pad(mins);
+  dSecs.textContent = pad(secs);
+
+  const span = Math.max(1, targetMs - cfg.startTs);
+  const pct = Math.min(100, Math.max(0, Math.round(((now - cfg.startTs) / span) * 100)));
+  barFill.style.width = `${pct}%`;
+  pctLabel.textContent = diff === 0 ? 'ERREICHT' : `${pct}%`;
+
+  const [y, m, d] = cfg.targetIso.split('-');
+  targetLabel.textContent = `ZIEL: ${d}.${m}.${y}`;
+  evTitle.textContent = cfg.title;
+}
+
+function startLoop() {
+  clearInterval(timer);
+  tick();
+  timer = setInterval(tick, 1000);
+}
+
+toggleEdit.addEventListener('click', () => {
+  const open = !editor.classList.contains('show');
+  editor.classList.toggle('show', open);
+  toggleEdit.textContent = open ? 'ABBRECHEN' : 'BEARBEITEN';
+  if (open) {
+    inTitle.value = cfg.title;
+    inDate.value = cfg.targetIso;
+    inTitle.focus();
+  }
+});
+
+saveEd.addEventListener('click', async () => {
+  const t = inTitle.value.trim();
+  const d = inDate.value;
+  if (t) cfg.title = t;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) {
+    if (d !== cfg.targetIso) cfg.startTs = Date.now();
+    cfg.targetIso = d;
+  }
+  editor.classList.remove('show');
+  toggleEdit.textContent = 'BEARBEITEN';
+  tick();
+  try { await window.deskforge.storage.set('countdown', cfg); } catch {}
+});
+
+window.addEventListener('deskforge:visibility', (e) => {
+  if (e.detail && e.detail.visible === false) clearInterval(timer);
+  else startLoop();
+});
+
+async function init() {
+  try {
+    const saved = await window.deskforge.storage.get('countdown');
+    if (saved && typeof saved.targetIso === 'string') {
+      cfg = {
+        title: typeof saved.title === 'string' && saved.title ? saved.title : cfg.title,
+        targetIso: saved.targetIso,
+        startTs: Number.isFinite(saved.startTs) ? saved.startTs : cfg.startTs,
+      };
+    }
+  } catch {}
+  startLoop();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: grab;
+  }
+  .head:active { cursor: grabbing; }
+  .meta-right { display: flex; align-items: center; gap: 8px; }
+  .pct {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--df-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .prune-btn {
+    background: transparent;
+    border: none;
+    color: var(--df-fg-muted);
+    font-family: inherit;
+    font-size: 9.5px;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 0;
+  }
+  .prune-btn:hover { color: var(--df-accent); }
+  .add-row {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--df-line);
+    padding-bottom: 6px;
+  }
+  .add-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--df-fg);
+    font-family: inherit;
+    font-size: 12px;
+    user-select: text;
+  }
+  .add-input::placeholder { color: var(--df-fg-muted); }
+  .add-btn {
+    background: transparent;
+    border: 1px solid var(--df-line);
+    color: var(--df-fg);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .add-btn:hover { border-color: var(--df-accent); color: var(--df-accent); }
+  .list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+  .list::-webkit-scrollbar { display: none; }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 3px 2px;
+    font-size: 12px;
+    line-height: 1.35;
+    text-shadow: 0 1px 6px var(--df-shadow);
+  }
+  .chk {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1.5px solid var(--df-fg-muted);
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    padding: 0;
+    color: transparent;
+    font-size: 10px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .item.done .chk {
+    border-color: var(--df-accent);
+    background: var(--df-accent);
+    color: #0b0d12;
+  }
+  .label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .item.done .label {
+    text-decoration: line-through;
+    color: var(--df-fg-muted);
+  }
+  .del {
+    opacity: 0;
+    background: transparent;
+    border: none;
+    color: var(--df-fg-muted);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0 4px;
+    transition: opacity 0.12s, color 0.12s;
+  }
+  .item:hover .del { opacity: 1; }
+  .del:hover { color: var(--df-accent); }
+  .empty {
+    font-size: 11.5px;
+    color: var(--df-fg-muted);
+    padding: 10px 0;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-deskforge-drag>
+      <span class="df-title">TASKS</span>
+      <div class="meta-right">
+        <button class="prune-btn" id="pruneBtn" title="Erledigte entfernen">BEREINIGEN</button>
+        <span class="pct" id="ratio">0/0</span>
+      </div>
+    </div>
+    <div class="df-bar"><div class="df-bar-fill" id="barFill"></div></div>
+    <div class="add-row">
+      <input id="taskInput" class="add-input" placeholder="+ Aufgabe eingeben & Enter…" maxlength="120" />
+      <button id="addBtn" class="add-btn" aria-label="Aufgabe hinzufügen">+</button>
+    </div>
+    <div id="taskList" class="list"></div>
+  </div>
+<script>
+const listEl = document.getElementById('taskList');
+const inputEl = document.getElementById('taskInput');
+const addBtn = document.getElementById('addBtn');
+const pruneBtn = document.getElementById('pruneBtn');
+const ratioEl = document.getElementById('ratio');
+const barFill = document.getElementById('barFill');
+
+let tasks = [];
+
+async function persist() {
+  try { await window.deskforge.storage.set('tasks', tasks); } catch {}
+}
+
+function render() {
+  const doneCount = tasks.filter(t => t.done).length;
+  ratioEl.textContent = `${doneCount}/${tasks.length}`;
+  const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+  barFill.style.width = `${pct}%`;
+  pruneBtn.style.display = doneCount > 0 ? 'inline-block' : 'none';
+
+  listEl.replaceChildren();
+  if (!tasks.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = 'Keine offenen Aufgaben.';
+    listEl.appendChild(empty);
+    return;
+  }
+
+  for (const t of tasks) {
+    const row = document.createElement('div');
+    row.className = 'item' + (t.done ? ' done' : '');
+
+    const chk = document.createElement('button');
+    chk.className = 'chk';
+    chk.type = 'button';
+    chk.textContent = t.done ? '✓' : '';
+    chk.setAttribute('aria-label', t.done ? 'Als offen markieren' : 'Als erledigt markieren');
+    chk.addEventListener('click', () => {
+      t.done = !t.done;
+      render();
+      persist();
+    });
+
+    const lbl = document.createElement('span');
+    lbl.className = 'label';
+    lbl.textContent = t.text;
+    lbl.title = t.text;
+    lbl.addEventListener('click', () => {
+      t.done = !t.done;
+      render();
+      persist();
+    });
+
+    const del = document.createElement('button');
+    del.className = 'del';
+    del.type = 'button';
+    del.textContent = '×';
+    del.title = 'Löschen';
+    del.addEventListener('click', () => {
+      tasks = tasks.filter(x => x.id !== t.id);
+      render();
+      persist();
+    });
+
+    row.append(chk, lbl, del);
+    listEl.appendChild(row);
+  }
+}
+
+function addTask() {
+  const text = inputEl.value.trim();
+  if (!text) return;
+  tasks.unshift({ id: Date.now() + Math.random(), text, done: false });
+  inputEl.value = '';
+  render();
+  persist();
+}
+
+addBtn.addEventListener('click', addTask);
+inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') addTask(); });
+pruneBtn.addEventListener('click', () => {
+  tasks = tasks.filter(t => !t.done);
+  render();
+  persist();
+});
+
+async function init() {
+  try {
+    const saved = await window.deskforge.storage.get('tasks');
+    if (Array.isArray(saved)) {
+      tasks = saved.filter(x => x && typeof x.text === 'string').map(x => ({
+        id: x.id || Math.random(),
+        text: x.text,
+        done: Boolean(x.done),
+      }));
+    } else {
+      tasks = [
+        { id: 1, text: 'Wallpaper-Setup testen', done: true },
+        { id: 2, text: 'Nächstes Widget ausprobieren', done: false },
+      ];
+    }
+  } catch {}
+  render();
+}
+init();
+</script>
+</body>
+</html>

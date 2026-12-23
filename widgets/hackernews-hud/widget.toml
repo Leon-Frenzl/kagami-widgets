@@ -1,0 +1,16 @@
+id = "hackernews-hud"
+name = "Hacker News HUD"
+x = 1440
+y = 440
+width = 380
+height = 250
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = true
+storage = false
+shell = []

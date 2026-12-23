@@ -1,0 +1,16 @@
+id = "analog-clock"
+name = "Swiss Analog Clock"
+x = 1520
+y = 460
+width = 220
+height = 220
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = false
+storage = false
+shell = []

@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/Leon-Frenzl/deskforge-widgets",
+  "updated_at": "2026-12-23T12:51:35Z",
+  "count": 12,
+  "widgets": [
+    {
+      "id": "analog-clock",
+      "name": "Swiss Analog Clock",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Präzise Schweizer Bahnhofsuhr als vektorbasierte SVG-Analoguhr mit Akzent-Sekundenzeiger und Datumsfenster.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "clock",
+        "analog",
+        "swiss",
+        "minimal",
+        "offline"
+      ],
+      "width": 220,
+      "height": 220,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/analog-clock.dfwidget",
+      "sha256": "1a78ca7810e5b3e0cd5649531ffe9daad288a60c56f2fe2d09482e09309af142",
+      "size_bytes": 1672
+    },
+    {
+      "id": "banner-hud",
+      "name": "Typography Banner",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Rahmenloser Typografie- & Motto-Banner mit Klick-Editor und 3 Stil-Modi (Editorial, Mono, Minimal).",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "typography",
+        "banner",
+        "quote",
+        "aesthetic",
+        "offline"
+      ],
+      "width": 520,
+      "height": 118,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/banner-hud.dfwidget",
+      "sha256": "7da8cba938d81a3cb6937bff0f237bba7611d3bc7c5007581f1bf36ba29ec7bf",
+      "size_bytes": 1851
+    },
+    {
+      "id": "countdown-hud",
+      "name": "Countdown HUD",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Event- & Deadline-Countdown (Tage, Stunden, Minuten, Sekunden) mit Fortschrittsbalken und Inline-Editor.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "countdown",
+        "deadline",
+        "timer",
+        "offline"
+      ],
+      "width": 340,
+      "height": 148,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/countdown-hud.dfwidget",
+      "sha256": "82790ab981e5de257ad826a14632ce74e829c8b7fef24736186fcdd1dadccdb2",
+      "size_bytes": 2529
+    },
+    {
+      "id": "disk-rings",
+      "name": "Disk Storage Rings",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Radiale SVG-Speicher-Ringe für alle Windows-Laufwerke mit Belegung in Prozent und freiem Speicherplatz.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "disk",
+        "storage",
+        "drives",
+        "system",
+        "offline"
+      ],
+      "width": 360,
+      "height": 156,
+      "permissions": {
+        "system_stats": true,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/disk-rings.dfwidget",
+      "sha256": "4fee8268e137502c71e9ebcc10b6fe624870f24ece7602530678ae75cd9471f7",
+      "size_bytes": 2038
+    },
+    {
+      "id": "hackernews-hud",
+      "name": "Hacker News HUD",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Top-5 Hacker News Tech-Headlines live mit Punkten, Kommentaren und automatischem 15-Minuten-Refresh.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "news",
+        "hackernews",
+        "dev",
+        "tech",
+        "http"
+      ],
+      "width": 380,
+      "height": 250,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/hackernews-hud.dfwidget",
+      "sha256": "6901931612260bf0f399d0207ae1a5e4a19d9f5a316d0ee0f6a0fb53755fe088",
+      "size_bytes": 2327
+    },
+    {
+      "id": "market-ticker",
+      "name": "Market & FX Ticker",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Live Krypto- & Devisen-Ticker (BTC, ETH, EUR/USD, EUR/GBP) über kostenfreie öffentliche APIs mit Währungsumschalter.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "crypto",
+        "btc",
+        "forex",
+        "market",
+        "http"
+      ],
+      "width": 360,
+      "height": 176,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/market-ticker.dfwidget",
+      "sha256": "428abd321ec2bb29fde1cb4e023679822d1d94b142f2ea03532411faccdfc455",
+      "size_bytes": 2331
+    },
+    {
+      "id": "network-graph",
+      "name": "Network Throughput",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Dual-Channel Live-Netzwerk-Graph für Download & Upload mit dynamischer Autoskalierung und Peak-Anzeige.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "network",
+        "bandwidth",
+        "graph",
+        "system",
+        "offline"
+      ],
+      "width": 380,
+      "height": 170,
+      "permissions": {
+        "system_stats": true,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/network-graph.dfwidget",
+      "sha256": "ed8e2019c0e5e8e94c9a15ef7604105bd8bfc46777873bfc1ef538ca3f6f7596",
+      "size_bytes": 2073
+    },
+    {
+      "id": "photo-frame",
+      "name": "Photo Frame",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Minimalistischer Glass- & Polaroid-Bildrahmen für eigene Fotos, Anime-Panels oder Artworks (100 % lokal gespeichert).",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "photo",
+        "image",
+        "frame",
+        "aesthetic",
+        "offline"
+      ],
+      "width": 260,
+      "height": 300,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/photo-frame.dfwidget",
+      "sha256": "13d41537d5e0b59f770cdd43e88ea139e9fb95613d8a4a72f73d10ee9ce82eb4",
+      "size_bytes": 2048
+    },
+    {
+      "id": "quick-notes",
+      "name": "Quick Notes",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Minimalistisches, rahmenloses Desktop-Scratchpad mit automatischer Speicherung und Wort-/Zeichenzähler.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "notes",
+        "scratchpad",
+        "markdown",
+        "offline"
+      ],
+      "width": 340,
+      "height": 220,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/quick-notes.dfwidget",
+      "sha256": "46d7518f0a991cc880aaefb550f1fc86539bce24b7188563b413219fa0716f6f",
+      "size_bytes": 1885
+    },
+    {
+      "id": "todo-hud",
+      "name": "Todo HUD",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Präzise Desktop-Checkliste mit Fortschrittsbalken, Inline-Eingabe und lokaler Speicherung.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "todo",
+        "tasks",
+        "checklist",
+        "offline"
+      ],
+      "width": 340,
+      "height": 260,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/todo-hud.dfwidget",
+      "sha256": "425ca69ceadcf84dfb15c63a462b013fdcf1f6d021e0c9a19567b7dbc365c700",
+      "size_bytes": 2617
+    },
+    {
+      "id": "vinyl-player",
+      "name": "Vinyl Player",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Drehende Vinyl-Schallplatte mit Live-Albumcover, Tonarm-Animation und SMTC-Mediensteuerung.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "music",
+        "vinyl",
+        "media",
+        "spotify",
+        "smtc"
+      ],
+      "width": 340,
+      "height": 148,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/vinyl-player.dfwidget",
+      "sha256": "cd68807470b179d38c66b5346d5ab7d1e3024f9eeb500ed2c8b8116efa2ac28e",
+      "size_bytes": 2618
+    },
+    {
+      "id": "world-clock",
+      "name": "World Clock",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Multi-Zeitzonen-Band (BER, NYC, TYO, LON) mit Tag/Nacht-Indikator, Datum und per Klick umschaltbaren Städten.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "clock",
+        "timezone",
+        "world",
+        "offline"
+      ],
+      "width": 360,
+      "height": 148,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/world-clock.dfwidget",
+      "sha256": "790460204aa260b959f5ff2a40bb35969a38aa8aba52a6c6d48bdd7ca84a5c57",
+      "size_bytes": 2127
+    }
+  ]
+}
