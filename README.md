@@ -7,31 +7,43 @@ Every package in this repository is SHA256-verified in [`registry.json`](registr
 
 ---
 
-## Included Widgets (12)
+## Visual Showcase (12 Widgets)
 
 ### Productivity
-| Widget | ID | Permissions | Description |
-| :--- | :--- | :--- | :--- |
-| **Quick Notes** | `quick-notes` | `storage` | Frameless desktop scratchpad with auto-save and word/character count. |
-| **Todo HUD** | `todo-hud` | `storage` | Minimal task checklist with progress bar, inline entry, and local persistence. |
-| **Countdown HUD** | `countdown-hud` | `storage` | Event & deadline countdown (`D : H : M : S`) with progress bar and inline editor. |
-| **World Clock** | `world-clock` | `storage` | Multi-timezone strip (`BER`, `NYC`, `TYO`, …) with day/night indicator and click-to-cycle cities. |
+
+| Quick Notes (`quick-notes`) | Todo HUD (`todo-hud`) |
+| :---: | :---: |
+| ![Quick Notes](previews/quick-notes.png) | ![Todo HUD](previews/todo-hud.png) |
+| Frameless scratchpad with auto-save & word counter (`storage`) | Checklist with progress bar & inline add (`storage`) |
+
+| Countdown HUD (`countdown-hud`) | World Clock (`world-clock`) |
+| :---: | :---: |
+| ![Countdown HUD](previews/countdown-hud.png) | ![World Clock](previews/world-clock.png) |
+| Event & deadline countdown with progress bar (`storage`) | Multi-timezone strip with day/night indicator (`storage`) |
 
 ### Ricing & Aesthetics
-| Widget | ID | Permissions | Description |
-| :--- | :--- | :--- | :--- |
-| **Swiss Analog Clock** | `analog-clock` | `offline` | Precision Swiss railway SVG analog watch with accent seconds hand and date window. |
-| **Vinyl Player** | `vinyl-player` | `media` | Spinning vinyl turntable with live album cover art, tonearm animation, and SMTC controls. |
-| **Typography Banner** | `banner-hud` | `storage` | Frameless editorial/mono/minimal desktop quote banner with click-to-edit text. |
-| **Photo Frame** | `photo-frame` | `storage` | Minimalist glass photo frame with local image picker (stored locally, zero uploads). |
+
+| Swiss Analog Clock (`analog-clock`) | Vinyl Player (`vinyl-player`) |
+| :---: | :---: |
+| ![Swiss Analog Clock](previews/analog-clock.png) | ![Vinyl Player](previews/vinyl-player.png) |
+| Precision Swiss railway SVG watch with date (`offline`) | Spinning vinyl turntable with live cover art & SMTC (`media`) |
+
+| Typography Banner (`banner-hud`) | Photo Frame (`photo-frame`) |
+| :---: | :---: |
+| ![Typography Banner](previews/banner-hud.png) | ![Photo Frame](previews/photo-frame.png) |
+| Frameless editorial/mono/minimal motto banner (`storage`) | Minimalist glass photo frame with local image picker (`storage`) |
 
 ### Dev & Live Data
-| Widget | ID | Permissions | Description |
-| :--- | :--- | :--- | :--- |
-| **Hacker News HUD** | `hackernews-hud` | `http` | Live Top-5 Hacker News headlines with score, comments, and 15-minute refresh. |
-| **Market & FX Ticker** | `market-ticker` | `http`, `storage` | Live BTC, ETH, and ECB forex spot rates (`EUR`/`USD` toggle) using free public APIs. |
-| **Network Throughput** | `network-graph` | `system_stats` | Dual-channel live Download/Upload SVG sparkline with dynamic autoscaling and peak rate. |
-| **Disk Storage Rings** | `disk-rings` | `system_stats` | Radial SVG storage rings for all detected Windows drives with usage and free space. |
+
+| Hacker News HUD (`hackernews-hud`) | Market & FX Ticker (`market-ticker`) |
+| :---: | :---: |
+| ![Hacker News HUD](previews/hackernews-hud.png) | ![Market & FX Ticker](previews/market-ticker.png) |
+| Live Top-5 Hacker News tech headlines (`http`) | Live BTC, ETH & ECB forex spot rates (`http`, `storage`) |
+
+| Network Throughput (`network-graph`) | Disk Storage Rings (`disk-rings`) |
+| :---: | :---: |
+| ![Network Throughput](previews/network-graph.png) | ![Disk Storage Rings](previews/disk-rings.png) |
+| Dual-channel live Download/Upload SVG graph (`system_stats`) | Radial SVG storage rings for Windows drives (`system_stats`) |
 
 ---
 

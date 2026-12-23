@@ -114,6 +114,13 @@ foreach ($dir in $dirs) {
         $sizeBytes = (Get-Item $pkgPath).Length
     }
 
+    $previewPath = Join-Path (Join-Path $repoRoot "previews") "$id.png"
+    $previewUrl = if (Test-Path $previewPath) {
+        "https://raw.githubusercontent.com/$RepoSlug/$Branch/previews/$id.png"
+    } else {
+        ""
+    }
+
     $entries += [ordered]@{
         id             = $id
         name           = $name
@@ -131,6 +138,7 @@ foreach ($dir in $dirs) {
             storage      = $permStorage
         }
         download_url   = "https://raw.githubusercontent.com/$RepoSlug/$Branch/dist/$id.dfwidget"
+        preview_url    = $previewUrl
         sha256         = $sha256
         size_bytes     = $sizeBytes
     }

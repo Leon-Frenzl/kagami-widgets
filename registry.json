@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/Leon-Frenzl/deskforge-widgets",
-  "updated_at": "2026-12-23T12:51:35Z",
+  "updated_at": "2026-12-23T13:02:08Z",
   "count": 12,
   "widgets": [
     {
@@ -27,6 +27,7 @@
         "storage": false
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/analog-clock.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/analog-clock.png",
       "sha256": "1a78ca7810e5b3e0cd5649531ffe9daad288a60c56f2fe2d09482e09309af142",
       "size_bytes": 1672
     },
@@ -53,8 +54,9 @@
         "storage": true
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/banner-hud.dfwidget",
-      "sha256": "7da8cba938d81a3cb6937bff0f237bba7611d3bc7c5007581f1bf36ba29ec7bf",
-      "size_bytes": 1851
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/banner-hud.png",
+      "sha256": "eeedd97e86f9a348abdbf3ae26a2e02b3f4839268c2181863ac1508f02175410",
+      "size_bytes": 1855
     },
     {
       "id": "countdown-hud",
@@ -78,6 +80,7 @@
         "storage": true
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/countdown-hud.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/countdown-hud.png",
       "sha256": "82790ab981e5de257ad826a14632ce74e829c8b7fef24736186fcdd1dadccdb2",
       "size_bytes": 2529
     },
@@ -104,6 +107,7 @@
         "storage": false
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/disk-rings.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/disk-rings.png",
       "sha256": "4fee8268e137502c71e9ebcc10b6fe624870f24ece7602530678ae75cd9471f7",
       "size_bytes": 2038
     },
@@ -130,6 +134,7 @@
         "storage": false
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/hackernews-hud.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/hackernews-hud.png",
       "sha256": "6901931612260bf0f399d0207ae1a5e4a19d9f5a316d0ee0f6a0fb53755fe088",
       "size_bytes": 2327
     },
@@ -156,6 +161,7 @@
         "storage": true
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/market-ticker.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/market-ticker.png",
       "sha256": "428abd321ec2bb29fde1cb4e023679822d1d94b142f2ea03532411faccdfc455",
       "size_bytes": 2331
     },
@@ -182,6 +188,7 @@
         "storage": false
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/network-graph.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/network-graph.png",
       "sha256": "ed8e2019c0e5e8e94c9a15ef7604105bd8bfc46777873bfc1ef538ca3f6f7596",
       "size_bytes": 2073
     },
@@ -208,6 +215,7 @@
         "storage": true
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/photo-frame.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/photo-frame.png",
       "sha256": "13d41537d5e0b59f770cdd43e88ea139e9fb95613d8a4a72f73d10ee9ce82eb4",
       "size_bytes": 2048
     },
@@ -233,6 +241,7 @@
         "storage": true
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/quick-notes.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/quick-notes.png",
       "sha256": "46d7518f0a991cc880aaefb550f1fc86539bce24b7188563b413219fa0716f6f",
       "size_bytes": 1885
     },
@@ -258,6 +267,7 @@
         "storage": true
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/todo-hud.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/todo-hud.png",
       "sha256": "425ca69ceadcf84dfb15c63a462b013fdcf1f6d021e0c9a19567b7dbc365c700",
       "size_bytes": 2617
     },
@@ -284,6 +294,7 @@
         "storage": false
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/vinyl-player.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/vinyl-player.png",
       "sha256": "cd68807470b179d38c66b5346d5ab7d1e3024f9eeb500ed2c8b8116efa2ac28e",
       "size_bytes": 2618
     },
@@ -309,6 +320,7 @@
         "storage": true
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/world-clock.dfwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/world-clock.png",
       "sha256": "790460204aa260b959f5ff2a40bb35969a38aa8aba52a6c6d48bdd7ca84a5c57",
       "size_bytes": 2127
     }

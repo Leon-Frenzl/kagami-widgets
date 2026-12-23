@@ -54,10 +54,25 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 18px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+  }
+  .preview {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border);
+    background: #1b0a12;
+  }
+  .card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
     gap: 12px;
   }
   .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -129,6 +144,18 @@ function render() {
     const card = document.createElement('article');
     card.className = 'card';
 
+    if (w.preview_url) {
+      const img = document.createElement('img');
+      img.className = 'preview';
+      img.src = w.preview_url;
+      img.alt = w.name;
+      img.loading = 'lazy';
+      card.appendChild(img);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
     const top = document.createElement('div');
     top.className = 'card-top';
     const h2 = document.createElement('h2');
@@ -168,7 +195,8 @@ function render() {
     dl.textContent = '.dfwidget laden';
     foot.append(sz, dl);
 
-    card.append(top, desc, badges, foot);
+    body.append(top, desc, badges, foot);
+    card.appendChild(body);
     grid.appendChild(card);
   }
 }
