@@ -1,0 +1,8 @@
+{
+  "category": "ricing",
+  "category_label": "Ricing & Ästhetik",
+  "description": "6-Spalten-BCD-Binäruhr (HH:MM:SS) mit leuchtenden Akzent-Bits und dezenter Dezimalzeile für Nerd-Setups.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["clock", "binary", "nerd", "minimal", "offline"]
+}

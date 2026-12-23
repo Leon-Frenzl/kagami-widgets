@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Live GitHub-Repository-Monitor (Stars, Forks, Open Issues & Sprache) mit klickbarer Repo-Auswahl.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["github", "stars", "dev", "repo", "http"]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; cursor:grab; }
+  .map-box { position:relative; flex:1; border:1px solid var(--kg-line); border-radius:10px; overflow:hidden; background:rgba(0,0,0,0.22); }
+  svg { width:100%; height:100%; display:block; }
+  .grid-l { stroke:var(--kg-line); stroke-width:0.7; stroke-dasharray:2 3; }
+  .eq { stroke:var(--kg-line); stroke-width:1; }
+  .land { fill:rgba(255,255,255,0.14); stroke:rgba(255,255,255,0.22); stroke-width:0.6; }
+  .orbit { fill:none; stroke:var(--kg-accent); stroke-width:1.1; stroke-dasharray:3 3; opacity:0.65; }
+  .foot { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; font-variant-numeric:tabular-nums; }
+  .k { font-size:8.5px; letter-spacing:1.2px; color:var(--kg-fg-muted); text-transform:uppercase; }
+  .v { font-size:12px; font-weight:600; color:var(--kg-fg); }
+  .v.acc { color:var(--kg-accent); }
+</style>
+</head>
+<body>
+  <div class="card" data-kagami-drag>
+    <div class="kg-head">
+      <span class="kg-title">ISS ORBIT TRACKER</span>
+      <span class="kg-meta" id="visLbl">ORBIT LIVE</span>
+    </div>
+    <div class="map-box">
+      <svg viewBox="0 0 360 120" preserveAspectRatio="none">
+        <line class="eq" x1="0" y1="60" x2="360" y2="60" />
+        <line class="grid-l" x1="180" y1="0" x2="180" y2="120" />
+        <line class="grid-l" x1="90" y1="0" x2="90" y2="120" />
+        <line class="grid-l" x1="270" y1="0" x2="270" y2="120" />
+        <!-- Minimalist stylized world continents -->
+        <path class="land" d="M35,28 L88,22 L102,42 L84,54 L66,52 L54,60 L44,46 Z" />
+        <path class="land" d="M92,62 L116,66 L124,86 L108,108 L98,96 L90,76 Z" />
+        <path class="land" d="M162,22 L208,20 L214,38 L194,44 L172,40 L164,34 Z" />
+        <path class="land" d="M168,46 L206,48 L218,74 L198,98 L182,88 L170,66 Z" />
+        <path class="land" d="M214,22 L308,24 L318,48 L292,62 L258,64 L224,50 Z" />
+        <path class="land" d="M286,76 L320,76 L326,96 L296,98 L284,88 Z" />
+        <path class="orbit" id="orbitArc" d="M0,78 Q90,22 180,60 T360,42" />
+        <circle id="issGlow" cx="195" cy="40" r="10" fill="var(--kg-accent)" opacity="0.28" />
+        <circle id="issDot" cx="195" cy="40" r="4" fill="var(--kg-accent)" stroke="#ffffff" stroke-width="1.2" />
+      </svg>
+    </div>
+    <div class="foot">
+      <div><div class="k">COORDS</div><div class="v acc" id="coordVal">—</div></div>
+      <div><div class="k">ALTITUDE</div><div class="v" id="altVal">—</div></div>
+      <div><div class="k">VELOCITY</div><div class="v" id="velVal">—</div></div>
+    </div>
+  </div>
+<script>
+let isVisible = true;
+function renderIss(d) {
+  const lat = Number(d.latitude);
+  const lon = Number(d.longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const x = ((lon + 180) / 360) * 360;
+  const y = ((90 - lat) / 180) * 120;
+  document.getElementById('issDot').setAttribute('cx', x.toFixed(1));
+  document.getElementById('issDot').setAttribute('cy', y.toFixed(1));
+  document.getElementById('issGlow').setAttribute('cx', x.toFixed(1));
+  document.getElementById('issGlow').setAttribute('cy', y.toFixed(1));
+  const ns = lat >= 0 ? 'N' : 'S';
+  const ew = lon >= 0 ? 'E' : 'W';
+  document.getElementById('coordVal').textContent = `${Math.abs(lat).toFixed(1)}°${ns} ${Math.abs(lon).toFixed(1)}°${ew}`;
+  document.getElementById('altVal').textContent = `${Math.round(Number(d.altitude) || 420)} km`;
+  document.getElementById('velVal').textContent = `${Math.round(Number(d.velocity) || 27600).toLocaleString('de-DE')} km/h`;
+  if (d.visibility) document.getElementById('visLbl').textContent = String(d.visibility).toUpperCase();
+}
+
+async function poll() {
+  try {
+    const url = 'https://api.wheretheiss.at/v1/satellites/25544';
+    let data = null;
+    if (window.kagami && window.kagami.httpGet) {
+      const r = await window.kagami.httpGet(url);
+      if (r && r.status >= 200 && r.status < 300 && r.body) data = JSON.parse(r.body);
+    } else {
+      const r = await fetch(url);
+      if (r.ok) data = await r.json();
+    }
+    if (data) renderIss(data);
+  } catch {
+    document.getElementById('visLbl').textContent = 'OFFLINE';
+  }
+}
+
+window.addEventListener('kagami:visibility', (e) => { isVisible = !(e.detail && e.detail.visible === false); });
+poll();
+setInterval(() => { if (isVisible) poll(); }, 10000);
+</script>
+</body>
+</html>

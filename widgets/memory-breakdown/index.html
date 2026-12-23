@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 16px; display:flex; align-items:center; gap:18px; cursor:grab; }
+  .donut { position:relative; width:104px; height:104px; flex-shrink:0; }
+  .donut svg { width:104px; height:104px; transform:rotate(-90deg); }
+  .track { fill:none; stroke:var(--kg-line); stroke-width:7; }
+  .arc { fill:none; stroke:var(--kg-accent); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset 0.4s ease; }
+  .mid { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .pct { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .sub { font-size:9px; letter-spacing:1.4px; color:var(--kg-fg-muted); }
+  .right { flex:1; min-width:0; display:flex; flex-direction:column; gap:7px; }
+  .stat-row { display:flex; justify-content:space-between; font-size:11px; font-variant-numeric:tabular-nums; }
+  .stat-row span { color:var(--kg-fg-muted); }
+  .stat-row b { color:var(--kg-fg); font-weight:500; }
+  svg#spark { width:100%; height:30px; display:block; overflow:visible; }
+</style>
+</head>
+<body>
+  <div class="card" data-kagami-drag>
+    <div class="donut">
+      <svg viewBox="0 0 104 104">
+        <circle class="track" cx="52" cy="52" r="42" />
+        <circle class="arc" id="arc" cx="52" cy="52" r="42" />
+      </svg>
+      <div class="mid">
+        <span class="pct" id="pctEl">0%</span>
+        <span class="sub">MEMORY</span>
+      </div>
+    </div>
+    <div class="right">
+      <span class="kg-title">RAM TELEMETRY</span>
+      <div class="stat-row"><span>BELEGT</span><b id="usedEl">—</b></div>
+      <div class="stat-row"><span>FREI</span><b id="freeEl">—</b></div>
+      <svg id="spark" viewBox="0 0 180 30"><path id="line" fill="none" stroke="var(--kg-accent)" stroke-width="1.6" stroke-linecap="round" /></svg>
+    </div>
+  </div>
+<script>
+const CIRC = 2 * Math.PI * 42;
+const arc = document.getElementById('arc');
+const pctEl = document.getElementById('pctEl');
+const usedEl = document.getElementById('usedEl');
+const freeEl = document.getElementById('freeEl');
+const line = document.getElementById('line');
+arc.setAttribute('stroke-dasharray', CIRC.toFixed(2));
+
+const hist = new Array(24).fill(50);
+let isVisible = true;
+
+function drawSpark() {
+  const step = 180 / (hist.length - 1);
+  let d = '';
+  hist.forEach((v, i) => {
+    const x = (i * step).toFixed(1);
+    const y = (27 - (Math.min(100, Math.max(0, v)) / 100) * 24).toFixed(1);
+    d += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+  });
+  line.setAttribute('d', d);
+}
+
+async function poll() {
+  try {
+    const s = await window.kagami.getSystemStats();
+    const pct = Math.min(100, Math.max(0, Math.round(s.memory_percent || 0)));
+    const usedG = (s.memory_used_mb || 0) / 1024;
+    const totG = (s.memory_total_mb || 0) / 1024;
+    const freeG = Math.max(0, totG - usedG);
+    pctEl.textContent = `${pct}%`;
+    arc.setAttribute('stroke-dashoffset', (CIRC * (1 - pct / 100)).toFixed(2));
+    usedEl.textContent = `${usedG.toFixed(1)} / ${totG.toFixed(0)} GB`;
+    freeEl.textContent = `${freeG.toFixed(1)} GB`;
+    hist.push(pct); hist.shift();
+    drawSpark();
+  } catch {}
+}
+
+window.addEventListener('kagami:visibility', (e) => { isVisible = !(e.detail && e.detail.visible === false); });
+if (window.__kagamiPreview) {
+  [54,56,58,57,60,62,61,63,65,64,62,63,66,64,62,61,63,62,60,62,63,62,61,62].forEach((v, i) => hist[i] = v);
+}
+drawSpark();
+poll();
+setInterval(() => { if (isVisible) poll(); }, 2000);
+</script>
+</body>
+</html>

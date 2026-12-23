@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:16px; display:flex; flex-direction:column; justify-content:space-between; cursor:grab; }
+  .grid { flex:1; display:grid; grid-template-columns:repeat(11, 1fr); grid-template-rows:repeat(10, 1fr); place-items:center; }
+  .ch { font-size:13px; font-weight:600; color:var(--kg-fg-muted); opacity:0.22; transition:opacity 0.35s, color 0.35s, text-shadow 0.35s; }
+  .ch.on { opacity:1; color:var(--kg-fg); text-shadow:0 0 12px var(--kg-accent-glow); }
+  .ch.acc { opacity:1; color:var(--kg-accent); text-shadow:0 0 14px var(--kg-accent-glow); }
+  .dots { display:flex; justify-content:center; gap:8px; padding-top:6px; }
+  .mdot { width:4px; height:4px; border-radius:99px; background:var(--kg-line); }
+  .mdot.on { background:var(--kg-accent); box-shadow:0 0 6px var(--kg-accent-glow); }
+</style>
+</head>
+<body>
+  <div class="card" data-kagami-drag>
+    <div class="grid" id="grid"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+<script>
+const ROWS = [
+  'ESKISTLFÜNF',
+  'ZEHNZWANZIG',
+  'DREIVIERTEL',
+  'TGNACHVORJM',
+  'HALBQZWÖLFP',
+  'ZWEINSIEBEN',
+  'KDREIRHFÜNF',
+  'ELFNEUNVIER',
+  'WACHTZEHNRS',
+  'BSECHSFMUHR'
+];
+
+const grid = document.getElementById('grid');
+const dotsEl = document.getElementById('dots');
+const cells = [];
+for (let r = 0; r < 10; r++) {
+  for (let c = 0; c < 11; c++) {
+    const s = document.createElement('span');
+    s.className = 'ch';
+    s.textContent = ROWS[r][c];
+    grid.appendChild(s);
+    cells.push(s);
+  }
+}
+const mdots = [];
+for (let i = 0; i < 4; i++) {
+  const d = document.createElement('span');
+  d.className = 'mdot';
+  dotsEl.appendChild(d);
+  mdots.push(d);
+}
+
+const lit = (set, r, start, len) => { for (let i = 0; i < len; i++) set.add(r * 11 + start + i); };
+
+let timer = null;
+function update() {
+  const now = new Date();
+  let h = now.getHours();
+  const m = now.getMinutes();
+  const m5 = Math.floor(m / 5) * 5;
+  const rem = m % 5;
+
+  const base = new Set();
+  const accent = new Set();
+  lit(base, 0, 0, 2); // ES
+  lit(base, 0, 3, 3); // IST
+
+  if (m5 === 5)  { lit(accent, 0, 7, 4); lit(base, 3, 2, 4); }
+  if (m5 === 10) { lit(accent, 1, 0, 4); lit(base, 3, 2, 4); }
+  if (m5 === 15) { lit(accent, 2, 4, 7); lit(base, 3, 2, 4); }
+  if (m5 === 20) { lit(accent, 1, 4, 7); lit(base, 3, 2, 4); }
+  if (m5 === 25) { lit(accent, 0, 7, 4); lit(base, 3, 6, 3); lit(accent, 4, 0, 4); }
+  if (m5 === 30) { lit(accent, 4, 0, 4); }
+  if (m5 === 35) { lit(accent, 0, 7, 4); lit(base, 3, 2, 4); lit(accent, 4, 0, 4); }
+  if (m5 === 40) { lit(accent, 1, 4, 7); lit(base, 3, 6, 3); }
+  if (m5 === 45) { lit(accent, 2, 4, 7); lit(base, 3, 6, 3); }
+  if (m5 === 50) { lit(accent, 1, 0, 4); lit(base, 3, 6, 3); }
+  if (m5 === 55) { lit(accent, 0, 7, 4); lit(base, 3, 6, 3); }
+
+  if (m5 >= 25) h = (h + 1) % 24;
+  const h12 = h % 12 || 12;
+  const HOURS = {
+    1:  m5 === 0 ? [5,2,3] : [5,2,4],
+    2:  [5,0,4], 3:  [6,1,4], 4:  [7,7,4],
+    5:  [6,7,4], 6:  [9,1,5], 7:  [5,5,6],
+    8:  [8,1,4], 9:  [7,3,4], 10: [8,5,4],
+    11: [7,0,3], 12: [4,5,5]
+  };
+  const [hr, hs, hl] = HOURS[h12];
+  lit(base, hr, hs, hl);
+  if (m5 === 0) lit(base, 9, 8, 3); // UHR
+
+  cells.forEach((el, idx) => {
+    el.className = 'ch' + (accent.has(idx) ? ' acc' : base.has(idx) ? ' on' : '');
+  });
+  mdots.forEach((d, idx) => d.classList.toggle('on', idx < rem));
+}
+
+function startLoop() { clearInterval(timer); update(); timer = setInterval(update, 5000); }
+window.addEventListener('kagami:visibility', (e) => {
+  if (e.detail && e.detail.visible === false) clearInterval(timer);
+  else startLoop();
+});
+startLoop();
+</script>
+</body>
+</html>

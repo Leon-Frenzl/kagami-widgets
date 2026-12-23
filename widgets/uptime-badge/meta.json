@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Ultraminimalistische 1-Zeilen-Telemetrie-Pill (Hostname, Uptime, CPU, RAM) im Neofetch/Waybar-Stil.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["uptime", "pill", "bar", "minimal", "system"]
+}

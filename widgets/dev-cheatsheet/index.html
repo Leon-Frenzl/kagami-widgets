@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; gap:10px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:grab; }
+  .tabs { display:flex; gap:4px; }
+  .tab { background:transparent; border:1px solid var(--kg-line); color:var(--kg-fg-muted); border-radius:6px; padding:2px 7px; font-family:inherit; font-size:9.5px; letter-spacing:0.6px; cursor:pointer; }
+  .tab.active { background:var(--kg-accent); color:#0b0d12; border-color:transparent; font-weight:700; }
+  .rows { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:5px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:4px; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .row:last-child { border-bottom:none; }
+  .kbd { color:var(--kg-accent); font-size:11px; font-weight:700; white-space:nowrap; }
+  .desc { color:var(--kg-fg); font-size:11px; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">CHEATSHEET</span>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-k="kagami">KAGAMI</button>
+        <button class="tab" data-k="git">GIT</button>
+        <button class="tab" data-k="vim">VIM</button>
+      </div>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
+<script>
+const SHEETS = {
+  kagami: [
+    ['Alt + Space', 'Spotlight HUD Launcher'],
+    ['Ctrl + Alt + W', 'Kagami Studio öffnen'],
+    ['Ctrl + Alt + E', 'Desktop Edit-Mode & Scale'],
+    ['Alt + `', 'Quake Terminal umschalten'],
+    ['Alt + Drag', 'Beliebiges Widget bewegen']
+  ],
+  git: [
+    ['git diff --cached', 'Staged-Änderungen prüfen'],
+    ['git commit --amend', 'Letzten Commit anpassen'],
+    ['git rebase -i HEAD~3', 'Letzte 3 Commits squashen'],
+    ['git stash -u', 'Inkl. Untracked sichern'],
+    ['git log --oneline -8', 'Kompakte Historie']
+  ],
+  vim: [
+    ['ci"', 'Text in Anführungszeichen ändern'],
+    ['dd / yy / p', 'Zeile löschen / kopieren / einfügen'],
+    ['gg / G', 'Dateianfang / Dateiende'],
+    ['/pattern · n', 'Suchen & nächster Treffer'],
+    [':wq / :q!', 'Speichern & Ende / Abbruch']
+  ]
+};
+
+let activeKey = 'kagami';
+const rowsEl = document.getElementById('rows');
+
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.k === activeKey));
+  rowsEl.replaceChildren();
+  for (const [k, d] of SHEETS[activeKey]) {
+    const r = document.createElement('div');
+    r.className = 'row';
+    const kEl = document.createElement('span');
+    kEl.className = 'kbd';
+    kEl.textContent = k;
+    const dEl = document.createElement('span');
+    dEl.className = 'desc';
+    dEl.textContent = d;
+    r.append(kEl, dEl);
+    rowsEl.appendChild(r);
+  }
+}
+
+document.getElementById('tabs').addEventListener('click', async (e) => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  activeKey = btn.dataset.k;
+  render();
+  try { await window.kagami.storage.set('tab', activeKey); } catch {}
+});
+
+async function init() {
+  try {
+    const saved = await window.kagami.storage.get('tab');
+    if (saved && SHEETS[saved]) activeKey = saved;
+  } catch {}
+  render();
+}
+init();
+</script>
+</body>
+</html>

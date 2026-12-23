@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .disp { display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-end; padding:4px 4px 8px; border-bottom:1px solid var(--kg-line); min-height:62px; cursor:grab; }
+  .expr { font-size:10.5px; color:var(--kg-fg-muted); min-height:14px; font-variant-numeric:tabular-nums; }
+  .val { font-size:28px; font-weight:500; letter-spacing:-1px; font-variant-numeric:tabular-nums; text-shadow:0 2px 10px var(--kg-shadow); overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+  .pad { flex:1; display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+  .k { background:rgba(255,255,255,0.04); border:1px solid var(--kg-line); color:var(--kg-fg); border-radius:8px; font-family:inherit; font-size:13px; cursor:pointer; transition:border-color 0.12s, background 0.12s; }
+  .k:hover { border-color:var(--kg-accent); background:rgba(255,255,255,0.08); }
+  .k.op { color:var(--kg-accent); }
+  .k.eq { background:var(--kg-accent); color:#0b0d12; border-color:transparent; font-weight:700; }
+  .k.span2 { grid-column:span 2; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="disp" data-kagami-drag>
+      <span class="expr" id="expr"></span>
+      <span class="val" id="val">0</span>
+    </div>
+    <div class="pad" id="pad"></div>
+  </div>
+<script>
+const KEYS = [
+  ['C','op'], ['⌫','op'], ['%','op'], ['÷','op'],
+  ['7',''],   ['8',''],   ['9',''],   ['×','op'],
+  ['4',''],   ['5',''],   ['6',''],   ['−','op'],
+  ['1',''],   ['2',''],   ['3',''],   ['+','op'],
+  ['0','span2'], ['.',''], ['=','eq']
+];
+
+const exprEl = document.getElementById('expr');
+const valEl = document.getElementById('val');
+const pad = document.getElementById('pad');
+
+let cur = '0';
+let prev = null;
+let op = null;
+let resetNext = false;
+
+function compute(a, b, operator) {
+  if (operator === '+') return a + b;
+  if (operator === '−') return a - b;
+  if (operator === '×') return a * b;
+  if (operator === '÷') return b === 0 ? NaN : a / b;
+  return b;
+}
+
+function fmtNum(n) {
+  if (!Number.isFinite(n)) return 'Fehler';
+  return Number(n.toPrecision(10)).toString();
+}
+
+function update() {
+  valEl.textContent = cur;
+  exprEl.textContent = prev !== null && op ? `${fmtNum(prev)} ${op}` : '';
+}
+
+function press(k) {
+  if (k === 'C') { cur = '0'; prev = null; op = null; resetNext = false; return update(); }
+  if (k === '⌫') { cur = cur.length > 1 ? cur.slice(0, -1) : '0'; return update(); }
+  if (k === '%') { cur = fmtNum(parseFloat(cur) / 100); return update(); }
+  if (['+','−','×','÷'].includes(k)) {
+    const n = parseFloat(cur);
+    if (prev !== null && op && !resetNext) {
+      prev = compute(prev, n, op);
+      cur = fmtNum(prev);
+    } else {
+      prev = n;
+    }
+    op = k;
+    resetNext = true;
+    return update();
+  }
+  if (k === '=') {
+    if (prev !== null && op) {
+      const b = parseFloat(cur);
+      const res = compute(prev, b, op);
+      exprEl.textContent = `${fmtNum(prev)} ${op} ${fmtNum(b)} =`;
+      cur = fmtNum(res);
+      prev = null; op = null; resetNext = true;
+      valEl.textContent = cur;
+    }
+    return;
+  }
+  if (k === '.') {
+    if (resetNext) { cur = '0.'; resetNext = false; }
+    else if (!cur.includes('.')) cur += '.';
+    return update();
+  }
+  if (/^\d$/.test(k)) {
+    if (resetNext || cur === '0') { cur = k; resetNext = false; }
+    else if (cur.length < 14) cur += k;
+    update();
+  }
+}
+
+for (const [label, cls] of KEYS) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'k ' + cls;
+  b.textContent = label;
+  b.addEventListener('click', () => press(label));
+  pad.appendChild(b);
+}
+
+window.addEventListener('keydown', (e) => {
+  const map = { '/':'÷', '*':'×', '-':'−', '+':'+', 'Enter':'=', 'Backspace':'⌫', 'Escape':'C' };
+  if (/^[0-9.%]$/.test(e.key)) press(e.key);
+  else if (map[e.key]) { e.preventDefault(); press(map[e.key]); }
+});
+
+if (window.__kagamiPreview) {
+  exprEl.textContent = '1920 × 1080 ÷ 16 =';
+  valEl.textContent = '129600';
+}
+</script>
+</body>
+</html>

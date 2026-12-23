@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Zeigt öffentliche IP, VPN-/Standort-Region und Provider mit 1-Klick-Privacy-Maske für Streams & Screenshots.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["ip", "vpn", "network", "privacy", "http"]
+}

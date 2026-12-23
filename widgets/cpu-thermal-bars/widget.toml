@@ -1,0 +1,16 @@
+id = "cpu-thermal-bars"
+name = "CPU & GPU Compact"
+x = 500
+y = 300
+width = 350
+height = 148
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = true
+http = false
+storage = false
+shell = []

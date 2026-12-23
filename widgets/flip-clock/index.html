@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; cursor:grab; }
+  .flaps { display:flex; align-items:center; justify-content:center; gap:12px; flex:1; }
+  .flap {
+    position:relative; width:126px; height:112px; border-radius:14px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 49%, rgba(0,0,0,0.22) 51%, rgba(255,255,255,0.05) 100%);
+    border:1px solid var(--kg-line);
+    box-shadow:0 10px 24px var(--kg-shadow);
+    display:grid; place-items:center;
+    overflow:hidden;
+  }
+  .flap::after {
+    content:""; position:absolute; left:0; right:0; top:50%; height:2px;
+    background:rgba(0,0,0,0.45);
+  }
+  .digit {
+    font-size:70px; font-weight:700; line-height:1; letter-spacing:-3px;
+    font-variant-numeric:tabular-nums; color:var(--kg-fg);
+    text-shadow:0 3px 12px var(--kg-shadow);
+  }
+  .flap.sec-accent .digit { color:var(--kg-accent); }
+  .colon { display:flex; flex-direction:column; gap:14px; }
+  .colon span { width:6px; height:6px; border-radius:99px; background:var(--kg-accent); box-shadow:0 0 8px var(--kg-accent-glow); }
+  .tag { position:absolute; top:7px; left:10px; font-size:9px; letter-spacing:1.2px; color:var(--kg-fg-muted); }
+  .sec-tag { position:absolute; bottom:7px; right:10px; font-size:10px; font-weight:700; color:var(--kg-accent); font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="card" data-kagami-drag>
+    <div class="flaps">
+      <div class="flap">
+        <span class="tag" id="dayLbl">MI</span>
+        <span class="digit" id="hr">00</span>
+      </div>
+      <div class="colon"><span></span><span></span></div>
+      <div class="flap">
+        <span class="digit" id="mn">00</span>
+        <span class="sec-tag" id="sc">00</span>
+      </div>
+    </div>
+  </div>
+<script>
+const hrEl = document.getElementById('hr');
+const mnEl = document.getElementById('mn');
+const scEl = document.getElementById('sc');
+const dayLbl = document.getElementById('dayLbl');
+let timer = null;
+
+function tick() {
+  const d = new Date();
+  hrEl.textContent = String(d.getHours()).padStart(2, '0');
+  mnEl.textContent = String(d.getMinutes()).padStart(2, '0');
+  scEl.textContent = String(d.getSeconds()).padStart(2, '0');
+  dayLbl.textContent = d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '').toUpperCase();
+}
+function startLoop() { clearInterval(timer); tick(); timer = setInterval(tick, 1000); }
+window.addEventListener('kagami:visibility', (e) => {
+  if (e.detail && e.detail.visible === false) clearInterval(timer);
+  else startLoop();
+});
+startLoop();
+</script>
+</body>
+</html>

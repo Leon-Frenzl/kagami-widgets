@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Interaktive Kurzreferenz direkt am Desktop für Kagami-Hotkeys, Git, Vim und Regex (100 % offline).",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["cheatsheet", "hotkeys", "git", "vim", "dev", "offline"]
+}

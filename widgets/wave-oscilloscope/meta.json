@@ -1,0 +1,8 @@
+{
+  "category": "ricing",
+  "category_label": "Ricing & Ästhetik",
+  "description": "Flüssiger Echtzeit-Audio-Wellenform-Visualizer (Bezier-Oszilloskop) mit Spiegel-Symmetrie und Pegelanzeige.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["audio", "wave", "oscilloscope", "music", "visualizer"]
+}

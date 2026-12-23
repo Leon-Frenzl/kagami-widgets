@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+  .head { display:flex; justify-content:space-between; align-items:center; cursor:grab; }
+  .ip { font-size:24px; font-weight:600; letter-spacing:-0.6px; font-variant-numeric:tabular-nums; color:var(--kg-accent); text-shadow:0 2px 10px var(--kg-shadow); cursor:grab; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; cursor:grab; }
+  .k { font-size:9px; letter-spacing:1.3px; color:var(--kg-fg-muted); text-transform:uppercase; }
+  .v { font-size:11.5px; color:var(--kg-fg); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mask-btn { background:transparent; border:1px solid var(--kg-line); color:var(--kg-fg-muted); border-radius:6px; padding:2px 8px; font-family:inherit; font-size:9.5px; letter-spacing:0.8px; cursor:pointer; }
+  .mask-btn:hover { border-color:var(--kg-accent); color:var(--kg-accent); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">NETWORK IDENTITY</span>
+      <button class="mask-btn" id="maskBtn" type="button">HIDE IP</button>
+    </div>
+    <div class="ip" id="ipVal" data-kagami-drag>—</div>
+    <div class="grid" data-kagami-drag>
+      <div><div class="k">REGION</div><div class="v" id="locVal">—</div></div>
+      <div><div class="k">PROVIDER / ASN</div><div class="v" id="orgVal">—</div></div>
+    </div>
+  </div>
+<script>
+const ipVal = document.getElementById('ipVal');
+const locVal = document.getElementById('locVal');
+const orgVal = document.getElementById('orgVal');
+const maskBtn = document.getElementById('maskBtn');
+
+let rawIp = '—';
+let masked = false;
+
+function renderIp() {
+  ipVal.textContent = masked ? '•••.•••.•••.•••' : rawIp;
+  maskBtn.textContent = masked ? 'SHOW IP' : 'HIDE IP';
+}
+
+async function poll() {
+  try {
+    let g = null;
+    const url = 'https://get.geojs.io/v1/ip/geo.json';
+    if (window.kagami && window.kagami.httpGet) {
+      const r = await window.kagami.httpGet(url);
+      if (r && r.status >= 200 && r.status < 300 && r.body) g = JSON.parse(r.body);
+    } else {
+      const r = await fetch(url);
+      if (r.ok) g = await r.json();
+    }
+    if (g) {
+      rawIp = g.ip || '—';
+      locVal.textContent = [g.city, g.country_code].filter(Boolean).join(', ') || '—';
+      orgVal.textContent = g.organization_name || g.organization || '—';
+      renderIp();
+    }
+  } catch {
+    ipVal.textContent = 'OFFLINE';
+  }
+}
+
+maskBtn.addEventListener('click', async () => {
+  masked = !masked;
+  renderIp();
+  try { await window.kagami.storage.set('masked', masked); } catch {}
+});
+
+async function init() {
+  try {
+    const saved = await window.kagami.storage.get('masked');
+    if (typeof saved === 'boolean') masked = saved;
+  } catch {}
+  renderIp();
+  poll();
+}
+init();
+</script>
+</body>
+</html>

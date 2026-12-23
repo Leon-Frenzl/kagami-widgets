@@ -1,0 +1,16 @@
+id = "calculator-hud"
+name = "Glass Calculator"
+x = 840
+y = 120
+width = 248
+height = 310
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = false
+storage = false
+shell = []

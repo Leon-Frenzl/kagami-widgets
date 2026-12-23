@@ -1,0 +1,16 @@
+id = "water-reminder"
+name = "Hydration HUD"
+x = 500
+y = 120
+width = 260
+height = 156
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = false
+storage = true
+shell = []

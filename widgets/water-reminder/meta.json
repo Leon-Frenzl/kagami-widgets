@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Minimalistischer Tages-Trinktracker (250-ml-Schritte) mit segmentierter Füllanzeige und automatischem Tages-Reset.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["water", "hydration", "health", "offline"]
+}

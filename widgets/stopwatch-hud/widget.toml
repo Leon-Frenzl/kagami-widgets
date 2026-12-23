@@ -1,0 +1,16 @@
+id = "stopwatch-hud"
+name = "Precision Stopwatch"
+x = 500
+y = 500
+width = 300
+height = 200
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = false
+storage = false
+shell = []

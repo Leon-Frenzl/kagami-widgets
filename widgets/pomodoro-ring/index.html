@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:8px; }
+  .head { width:100%; display:flex; justify-content:space-between; align-items:center; cursor:grab; }
+  .ring-wrap { position:relative; width:146px; height:146px; cursor:grab; }
+  .ring-wrap svg { width:146px; height:146px; transform:rotate(-90deg); }
+  .track { fill:none; stroke:var(--kg-line); stroke-width:6; }
+  .arc { fill:none; stroke:var(--kg-accent); stroke-width:6; stroke-linecap:round; transition:stroke-dashoffset 0.35s linear; }
+  .center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+  .time { font-size:28px; font-weight:600; letter-spacing:-1px; font-variant-numeric:tabular-nums; text-shadow:0 2px 10px var(--kg-shadow); }
+  .mode { font-size:9.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--kg-accent); }
+  .modes, .ctrls { display:flex; gap:6px; }
+  .pill { background:transparent; border:1px solid var(--kg-line); color:var(--kg-fg-muted); border-radius:6px; padding:3px 8px; font-family:inherit; font-size:10px; cursor:pointer; }
+  .pill.active, .pill:hover { border-color:var(--kg-accent); color:var(--kg-fg); }
+  .pill.go { background:var(--kg-accent); color:#0b0d12; border-color:transparent; font-weight:700; padding:4px 14px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">POMODORO</span>
+      <span class="kg-meta" id="sessions">0 SESSIONS</span>
+    </div>
+    <div class="ring-wrap" data-kagami-drag>
+      <svg viewBox="0 0 146 146">
+        <circle class="track" cx="73" cy="73" r="62" />
+        <circle class="arc" id="arc" cx="73" cy="73" r="62" />
+      </svg>
+      <div class="center">
+        <span class="time" id="timeEl">25:00</span>
+        <span class="mode" id="modeLbl">FOKUS</span>
+      </div>
+    </div>
+    <div class="modes">
+      <button class="pill active" data-m="25" data-lbl="FOKUS">25m</button>
+      <button class="pill" data-m="5" data-lbl="PAUSE">5m</button>
+      <button class="pill" data-m="15" data-lbl="LANG">15m</button>
+    </div>
+    <div class="ctrls">
+      <button class="pill go" id="toggleBtn">START</button>
+      <button class="pill" id="resetBtn">RESET</button>
+    </div>
+  </div>
+<script>
+const CIRC = 2 * Math.PI * 62;
+const arc = document.getElementById('arc');
+const timeEl = document.getElementById('timeEl');
+const modeLbl = document.getElementById('modeLbl');
+const sessionsEl = document.getElementById('sessions');
+const toggleBtn = document.getElementById('toggleBtn');
+const resetBtn = document.getElementById('resetBtn');
+arc.setAttribute('stroke-dasharray', CIRC.toFixed(2));
+
+let totalSec = 25 * 60;
+let remSec = totalSec;
+let running = false;
+let sessions = 0;
+let timer = null;
+
+function render() {
+  const m = Math.floor(remSec / 60);
+  const s = remSec % 60;
+  timeEl.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const ratio = totalSec > 0 ? remSec / totalSec : 0;
+  arc.setAttribute('stroke-dashoffset', (CIRC * (1 - ratio)).toFixed(2));
+  toggleBtn.textContent = running ? 'PAUSE' : 'START';
+  sessionsEl.textContent = `${sessions} SESSION${sessions === 1 ? '' : 'S'}`;
+}
+
+function tick() {
+  if (!running) return;
+  if (remSec > 0) {
+    remSec--;
+    render();
+  } else {
+    running = false;
+    clearInterval(timer);
+    if (modeLbl.textContent === 'FOKUS') {
+      sessions++;
+      window.kagami.storage.set('sessions', sessions).catch(() => {});
+    }
+    render();
+  }
+}
+
+toggleBtn.addEventListener('click', () => {
+  running = !running;
+  clearInterval(timer);
+  if (running) timer = setInterval(tick, 1000);
+  render();
+});
+
+resetBtn.addEventListener('click', () => {
+  running = false;
+  clearInterval(timer);
+  remSec = totalSec;
+  render();
+});
+
+document.querySelectorAll('.modes .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.modes .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    running = false;
+    clearInterval(timer);
+    totalSec = parseInt(btn.dataset.m, 10) * 60;
+    remSec = totalSec;
+    modeLbl.textContent = btn.dataset.lbl;
+    render();
+  });
+});
+
+async function init() {
+  try {
+    const s = await window.kagami.storage.get('sessions');
+    if (Number.isInteger(s)) sessions = s;
+    const savedRem = await window.kagami.storage.get('preview_rem');
+    if (Number.isInteger(savedRem) && savedRem > 0 && savedRem <= totalSec) remSec = savedRem;
+  } catch {}
+  render();
+}
+init();
+</script>
+</body>
+</html>

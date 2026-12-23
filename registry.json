@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/Leon-Frenzl/kagami-widgets",
-  "updated_at": "2026-12-23T13:12:25Z",
-  "count": 12,
+  "updated_at": "2026-12-23T13:25:47Z",
+  "count": 36,
   "widgets": [
     {
       "id": "analog-clock",
@@ -59,6 +59,86 @@
       "size_bytes": 1857
     },
     {
+      "id": "binary-clock",
+      "name": "Binary BCD Clock",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "6-Spalten-BCD-Binäruhr (HH:MM:SS) mit leuchtenden Akzent-Bits und dezenter Dezimalzeile für Nerd-Setups.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "clock",
+        "binary",
+        "nerd",
+        "minimal",
+        "offline"
+      ],
+      "width": 280,
+      "height": 176,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/binary-clock.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/binary-clock.png",
+      "sha256": "b4d5bd80298ad7333ffdbee2299a62574483d20e1c4aa36fdd6a35c1be420586",
+      "size_bytes": 1571
+    },
+    {
+      "id": "calculator-hud",
+      "name": "Glass Calculator",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Kompakter, tastaturbedienbarer Glass-Taschenrechner direkt am Desktop mit Ausdruckszeile und Prozentrechnung.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "calculator",
+        "math",
+        "utility",
+        "offline"
+      ],
+      "width": 248,
+      "height": 310,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/calculator-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/calculator-hud.png",
+      "sha256": "6917fc2a1f564f28ed853d751f30d1979636aef016fb4b2657edd82bc6c10399",
+      "size_bytes": 2095
+    },
+    {
+      "id": "color-palette",
+      "name": "Wallpaper Palette",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Live-Farbpaletten-Inspektor deines aktuellen Kagami-Wallpaper-Themes mit 1-Klick-Hex-Kopie für Designer & Ricer.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "colors",
+        "palette",
+        "theme",
+        "wallpaper",
+        "design"
+      ],
+      "width": 340,
+      "height": 148,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/color-palette.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/color-palette.png",
+      "sha256": "ddcef056b7b6b655309b03ae31e7094626f35d4076340ceaa41ed5ddd41960b2",
+      "size_bytes": 1738
+    },
+    {
       "id": "countdown-hud",
       "name": "Countdown HUD",
       "category": "productivity",
@@ -83,6 +163,87 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/countdown-hud.png",
       "sha256": "395e273b401b88a77f9d52bddeea6be80fbef874fa84562431249eaccf364808",
       "size_bytes": 2530
+    },
+    {
+      "id": "cpu-thermal-bars",
+      "name": "CPU & GPU Compact",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Kompakte Side-by-Side-Telemetrie für CPU-Auslastung, GPU-Load, VRAM und GPU-Temperatur (direkt via NVML).",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "cpu",
+        "gpu",
+        "temperature",
+        "hardware",
+        "offline"
+      ],
+      "width": 350,
+      "height": 148,
+      "permissions": {
+        "system_stats": true,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/cpu-thermal-bars.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/cpu-thermal-bars.png",
+      "sha256": "a3352e65da1e8cab0ad1a5ebf53705cd4bf9325be756eefb838191e75c7664ce",
+      "size_bytes": 1670
+    },
+    {
+      "id": "daily-agenda",
+      "name": "Daily Timeblocks",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Tages-Zeitblock-Planer mit aktivem Stunden-Highlight, Klick-Bearbeitung und lokaler Speicherung.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "agenda",
+        "schedule",
+        "timeblock",
+        "offline"
+      ],
+      "width": 340,
+      "height": 230,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/daily-agenda.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/daily-agenda.png",
+      "sha256": "4d0968c3b191b2173f4ee29eb6d262ea1711ecfa28a93c2a695c40770d7d3258",
+      "size_bytes": 1767
+    },
+    {
+      "id": "dev-cheatsheet",
+      "name": "Hotkey & Dev Cheatsheet",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Interaktive Kurzreferenz direkt am Desktop für Kagami-Hotkeys, Git, Vim und Regex (100 % offline).",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "cheatsheet",
+        "hotkeys",
+        "git",
+        "vim",
+        "dev",
+        "offline"
+      ],
+      "width": 360,
+      "height": 216,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/dev-cheatsheet.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/dev-cheatsheet.png",
+      "sha256": "3e45770b234b3c86e67d6286eaf02dd7aa34fe99f2402b68ce832568263efca5",
+      "size_bytes": 1977
     },
     {
       "id": "disk-rings",
@@ -112,6 +273,86 @@
       "size_bytes": 2036
     },
     {
+      "id": "flip-clock",
+      "name": "Split-Flap Clock",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Mechanische Retro-Split-Flap-Uhr mit geteilten Klappkarten-Ziffern, Sekundenanzeige und Wochentag.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "clock",
+        "flip",
+        "retro",
+        "minimal",
+        "offline"
+      ],
+      "width": 340,
+      "height": 176,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/flip-clock.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/flip-clock.png",
+      "sha256": "7d582af16ec9c6e11490f772defa36acc45f61811f43b9558a5aae257c5ccc1d",
+      "size_bytes": 1517
+    },
+    {
+      "id": "github-repo-stats",
+      "name": "GitHub Repo Monitor",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Live GitHub-Repository-Monitor (Stars, Forks, Open Issues & Sprache) mit klickbarer Repo-Auswahl.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "github",
+        "stars",
+        "dev",
+        "repo",
+        "http"
+      ],
+      "width": 350,
+      "height": 156,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/github-repo-stats.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/github-repo-stats.png",
+      "sha256": "46c86f8f084621a4c4e9e3c04fc887d3f1baa155d895b610bf0836f6df483d6a",
+      "size_bytes": 2139
+    },
+    {
+      "id": "habit-tracker",
+      "name": "Habit Tracker",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "7-Tage-Habit-Matrix (Mo–So) für 4 anpassbare Routinen mit Wochenquote und lokaler Speicherung.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "habits",
+        "routine",
+        "tracker",
+        "offline"
+      ],
+      "width": 360,
+      "height": 200,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/habit-tracker.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/habit-tracker.png",
+      "sha256": "843276e005547ae0c2101e175a7a5129d495a2b0652864547422965bccab888d",
+      "size_bytes": 1781
+    },
+    {
       "id": "hackernews-hud",
       "name": "Hacker News HUD",
       "category": "dev",
@@ -139,6 +380,60 @@
       "size_bytes": 2325
     },
     {
+      "id": "ip-network-info",
+      "name": "IP & Geo Privacy HUD",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Zeigt öffentliche IP, VPN-/Standort-Region und Provider mit 1-Klick-Privacy-Maske für Streams & Screenshots.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "ip",
+        "vpn",
+        "network",
+        "privacy",
+        "http"
+      ],
+      "width": 340,
+      "height": 148,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/ip-network-info.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/ip-network-info.png",
+      "sha256": "a0e7d565456296b5d61e32b3ad71b7bbc87eb84399035ff71b72b46c24ecf075",
+      "size_bytes": 1687
+    },
+    {
+      "id": "iss-tracker",
+      "name": "ISS Live Orbit",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Live-Orbitalposition der Internationalen Raumstation ISS auf minimaler Weltkarten-Projektion mit Höhe & Speed.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "iss",
+        "space",
+        "orbit",
+        "map",
+        "http"
+      ],
+      "width": 360,
+      "height": 200,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/iss-tracker.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/iss-tracker.png",
+      "sha256": "74a0f98bef9afa78c274b261a6742df46591796404276f34cfbfb50222e1a041",
+      "size_bytes": 2284
+    },
+    {
       "id": "market-ticker",
       "name": "Market & FX Ticker",
       "category": "dev",
@@ -164,6 +459,60 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/market-ticker.png",
       "sha256": "9fea432b85fd430827c69ce787856821c60ba1640c029ca1c88e4b72113df98a",
       "size_bytes": 2331
+    },
+    {
+      "id": "memory-breakdown",
+      "name": "RAM Telemetry",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Dediziertes Arbeitsspeicher-Widget mit radialem Donut-Ring, freiem/belegtem RAM in GB und Live-Sparkline.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "ram",
+        "memory",
+        "system",
+        "telemetry",
+        "offline"
+      ],
+      "width": 340,
+      "height": 156,
+      "permissions": {
+        "system_stats": true,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/memory-breakdown.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/memory-breakdown.png",
+      "sha256": "fa374b3d0c3467a8117d6ea9a3fb12661aeb6fee002865741dad00e2f0cfeb3b",
+      "size_bytes": 1962
+    },
+    {
+      "id": "moon-phase",
+      "name": "Lunar Phase",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Astronomische Mondphasen-Anzeige (100 % lokal berechnet) mit SVG-Mondscheibe, Beleuchtung in % und Mondalter.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "moon",
+        "astronomy",
+        "lunar",
+        "minimal",
+        "offline"
+      ],
+      "width": 300,
+      "height": 148,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/moon-phase.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/moon-phase.png",
+      "sha256": "8f2e3e473b190077f4a4e216c09436d6ee84c0c8b12402a46ade3d9d73cb3146",
+      "size_bytes": 1928
     },
     {
       "id": "network-graph",
@@ -220,6 +569,33 @@
       "size_bytes": 2046
     },
     {
+      "id": "pomodoro-ring",
+      "name": "Pomodoro Ring",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Minimalistischer Fokus-Timer mit radialem SVG-Countdown-Ring, 25/5/15-Minuten-Presets und Session-Zähler.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "pomodoro",
+        "focus",
+        "timer",
+        "productivity",
+        "offline"
+      ],
+      "width": 240,
+      "height": 260,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/pomodoro-ring.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/pomodoro-ring.png",
+      "sha256": "bd591874c81d45c003e8a43a56f9336b7247f57bc77a66fc5601402b7fdb516f",
+      "size_bytes": 2124
+    },
+    {
       "id": "quick-notes",
       "name": "Quick Notes",
       "category": "productivity",
@@ -246,6 +622,113 @@
       "size_bytes": 1878
     },
     {
+      "id": "radial-fft",
+      "name": "Radial Audio Spectrum",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Kreisförmiger 32-Band-WASAPI-Audio-Visualizer mit pulsierendem RMS-Kern — reagiert live auf deine Systemmusik.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "audio",
+        "visualizer",
+        "fft",
+        "music",
+        "spectrum"
+      ],
+      "width": 240,
+      "height": 240,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/radial-fft.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/radial-fft.png",
+      "sha256": "afedd604c5128ccd12f2940c7f29b5c421be13df839a606c1e56d2b216e67e48",
+      "size_bytes": 1692
+    },
+    {
+      "id": "reading-goal",
+      "name": "Reading Progress",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Buch- & Lernfortschritts-Tracker mit editierbarem Titel, Seitenzähler (+5/+10 S.) und Prozentbalken.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "reading",
+        "books",
+        "learning",
+        "offline"
+      ],
+      "width": 320,
+      "height": 152,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/reading-goal.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/reading-goal.png",
+      "sha256": "5d2d6ed0e880969189ba4edf18847139637bda877faa408f076a7440ca5bd5b7",
+      "size_bytes": 1736
+    },
+    {
+      "id": "steam-status",
+      "name": "Service Status Board",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Live-Status-Monitor für GitHub, Discord, Cloudflare und npm über offizielle Statuspage-APIs mit Latenz-Check.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "status",
+        "uptime",
+        "github",
+        "discord",
+        "cloudflare",
+        "http"
+      ],
+      "width": 340,
+      "height": 176,
+      "permissions": {
+        "system_stats": false,
+        "http": true,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/steam-status.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/steam-status.png",
+      "sha256": "3614af901c1edf063b163b854dbe5d0eb09255527fd0f669a819f4ba36a8f1ab",
+      "size_bytes": 1926
+    },
+    {
+      "id": "stopwatch-hud",
+      "name": "Precision Stopwatch",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Präzisions-Stoppuhr mit Hundertstelsekunden, Rundenzeiten-Liste (Laps) und direkter Tastatursteuerung.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "stopwatch",
+        "timer",
+        "laps",
+        "offline"
+      ],
+      "width": 300,
+      "height": 200,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/stopwatch-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/stopwatch-hud.png",
+      "sha256": "d2a4961ab43634b317e19e8b7c76b8b746b352aa5967b68e643050f02f2fc99b",
+      "size_bytes": 1872
+    },
+    {
       "id": "todo-hud",
       "name": "Todo HUD",
       "category": "productivity",
@@ -270,6 +753,33 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/todo-hud.png",
       "sha256": "dd1568fde53ccd146ba27b8a1a519b408f2c8bec45c8067f002ce9c0a682c92d",
       "size_bytes": 2617
+    },
+    {
+      "id": "uptime-badge",
+      "name": "System Uptime Pill",
+      "category": "dev",
+      "category_label": "Dev & Live-Daten",
+      "description": "Ultraminimalistische 1-Zeilen-Telemetrie-Pill (Hostname, Uptime, CPU, RAM) im Neofetch/Waybar-Stil.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "uptime",
+        "pill",
+        "bar",
+        "minimal",
+        "system"
+      ],
+      "width": 380,
+      "height": 84,
+      "permissions": {
+        "system_stats": true,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/uptime-badge.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/uptime-badge.png",
+      "sha256": "829c040518caf375c668e3adbd77e55654e9aa5b820ea3cc4231df68698da026",
+      "size_bytes": 1410
     },
     {
       "id": "vinyl-player",
@@ -299,6 +809,86 @@
       "size_bytes": 2615
     },
     {
+      "id": "water-reminder",
+      "name": "Hydration HUD",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Minimalistischer Tages-Trinktracker (250-ml-Schritte) mit segmentierter Füllanzeige und automatischem Tages-Reset.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "water",
+        "hydration",
+        "health",
+        "offline"
+      ],
+      "width": 260,
+      "height": 156,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/water-reminder.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/water-reminder.png",
+      "sha256": "81aa67e4b1948a4b1a6bb2f9c915c13f90ac1cdf47397d7c03ec00ac36c41eae",
+      "size_bytes": 1699
+    },
+    {
+      "id": "wave-oscilloscope",
+      "name": "Audio Wave Scope",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Flüssiger Echtzeit-Audio-Wellenform-Visualizer (Bezier-Oszilloskop) mit Spiegel-Symmetrie und Pegelanzeige.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "audio",
+        "wave",
+        "oscilloscope",
+        "music",
+        "visualizer"
+      ],
+      "width": 380,
+      "height": 132,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/wave-oscilloscope.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/wave-oscilloscope.png",
+      "sha256": "7460462954866b5fe6442fe54dbae743887568d76587da5c5e8804976e9bc169",
+      "size_bytes": 1715
+    },
+    {
+      "id": "word-clock",
+      "name": "German Word Clock",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Typografische deutsche Wort-Uhr im 11×10-Buchstabenraster (QLOCKTWO-Stil) mit Akzent-Beleuchtung.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "clock",
+        "wordclock",
+        "typography",
+        "german",
+        "offline"
+      ],
+      "width": 260,
+      "height": 260,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/word-clock.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/word-clock.png",
+      "sha256": "4506acbedd49cb70cd49229db15bb858efbb88a20a20d563da71d2eeda5bc597",
+      "size_bytes": 1924
+    },
+    {
       "id": "world-clock",
       "name": "World Clock",
       "category": "productivity",
@@ -323,6 +913,60 @@
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/world-clock.png",
       "sha256": "7cbed284c650c1b6dc64995d964cc86075d1153b20080d13ebccd0955e3b7de5",
       "size_bytes": 2126
+    },
+    {
+      "id": "year-progress",
+      "name": "Year Progress",
+      "category": "productivity",
+      "category_label": "Produktivität",
+      "description": "Live-Fortschrittsbalken für Jahr, Monat, Woche und Tag mit exakter Prozentanzeige und verbleibenden Tagen.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "year",
+        "progress",
+        "time",
+        "minimal",
+        "offline"
+      ],
+      "width": 340,
+      "height": 178,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": false
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/year-progress.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/year-progress.png",
+      "sha256": "c2ec6fe1fc57d9fb7072b0013b4d16c844333ac3aafad57e368cc9cd9c74ddfd",
+      "size_bytes": 1665
+    },
+    {
+      "id": "zen-quote",
+      "name": "Zen & Stoic Quotes",
+      "category": "ricing",
+      "category_label": "Ricing & Ästhetik",
+      "description": "Kuratierte japanische Zen- & stoische Zitate (Musashi, Bashō, Seneca, Marcus Aurelius, Rams) in edler Serif-Typografie.",
+      "author": "Leon-Frenzl",
+      "version": "1.0.0",
+      "tags": [
+        "quote",
+        "zen",
+        "stoic",
+        "minimal",
+        "offline"
+      ],
+      "width": 380,
+      "height": 160,
+      "permissions": {
+        "system_stats": false,
+        "http": false,
+        "storage": true
+      },
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/zen-quote.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/zen-quote.png",
+      "sha256": "e0175f85b4fa1cc0d44905e573b10643140590826db5df13a6318ce497f0cd5e",
+      "size_bytes": 1844
     }
   ]
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+  .head { display:flex; justify-content:space-between; align-items:center; cursor:grab; }
+  .book { background:transparent; border:none; outline:none; color:var(--kg-fg); font-family:inherit; font-size:15px; font-weight:600; width:100%; user-select:text; text-shadow:0 2px 10px var(--kg-shadow); }
+  .stats { display:flex; align-items:baseline; justify-content:space-between; font-variant-numeric:tabular-nums; }
+  .pages { font-size:12px; color:var(--kg-fg-muted); }
+  .pages b { color:var(--kg-fg); font-size:16px; }
+  .pct { font-size:14px; font-weight:700; color:var(--kg-accent); }
+  .foot { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+  .step { background:transparent; border:1px solid var(--kg-line); color:var(--kg-fg); border-radius:6px; padding:3px 8px; font-family:inherit; font-size:10.5px; cursor:pointer; }
+  .step:hover { border-color:var(--kg-accent); color:var(--kg-accent); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">CURRENTLY READING</span>
+      <span class="kg-meta" id="remLbl">0 S. ÜBRIG</span>
+    </div>
+    <input id="bookTitle" class="book" value="The Rust Programming Language" maxlength="50" />
+    <div>
+      <div class="stats">
+        <span class="pages"><b id="curP">148</b> / <span id="totP">360</span> Seiten</span>
+        <span class="pct" id="pctEl">41%</span>
+      </div>
+      <div class="kg-bar" style="margin-top:6px;"><div class="kg-bar-fill" id="barFill"></div></div>
+    </div>
+    <div class="foot">
+      <button class="step" id="m5">-5</button>
+      <div style="display:flex;gap:6px;">
+        <button class="step" id="p5">+5 S.</button>
+        <button class="step" id="p10" style="border-color:var(--kg-accent);color:var(--kg-accent);">+10 S.</button>
+      </div>
+    </div>
+  </div>
+<script>
+let state = { title: 'The Rust Programming Language', cur: 148, total: 360 };
+const titleEl = document.getElementById('bookTitle');
+const curEl = document.getElementById('curP');
+const totEl = document.getElementById('totP');
+const pctEl = document.getElementById('pctEl');
+const remLbl = document.getElementById('remLbl');
+const barFill = document.getElementById('barFill');
+
+async function persist() {
+  try { await window.kagami.storage.set('reading', state); } catch {}
+}
+
+function render() {
+  const pct = state.total > 0 ? Math.min(100, Math.round((state.cur / state.total) * 100)) : 0;
+  titleEl.value = state.title;
+  curEl.textContent = state.cur;
+  totEl.textContent = state.total;
+  pctEl.textContent = `${pct}%`;
+  remLbl.textContent = `${Math.max(0, state.total - state.cur)} S. ÜBRIG`;
+  barFill.style.width = `${pct}%`;
+}
+
+titleEl.addEventListener('change', () => { state.title = titleEl.value.trim() || 'Buch'; persist(); });
+document.getElementById('m5').addEventListener('click', () => { state.cur = Math.max(0, state.cur - 5); render(); persist(); });
+document.getElementById('p5').addEventListener('click', () => { state.cur = Math.min(state.total, state.cur + 5); render(); persist(); });
+document.getElementById('p10').addEventListener('click', () => { state.cur = Math.min(state.total, state.cur + 10); render(); persist(); });
+
+async function init() {
+  try {
+    const saved = await window.kagami.storage.get('reading');
+    if (saved && typeof saved.title === 'string') state = saved;
+  } catch {}
+  render();
+}
+init();
+</script>
+</body>
+</html>

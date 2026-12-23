@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Kompakter, tastaturbedienbarer Glass-Taschenrechner direkt am Desktop mit Ausdruckszeile und Prozentrechnung.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["calculator", "math", "utility", "offline"]
+}

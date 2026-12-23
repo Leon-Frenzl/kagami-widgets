@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Tages-Zeitblock-Planer mit aktivem Stunden-Highlight, Klick-Bearbeitung und lokaler Speicherung.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["agenda", "schedule", "timeblock", "offline"]
+}

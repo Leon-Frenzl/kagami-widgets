@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Dediziertes Arbeitsspeicher-Widget mit radialem Donut-Ring, freiem/belegtem RAM in GB und Live-Sparkline.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["ram", "memory", "system", "telemetry", "offline"]
+}

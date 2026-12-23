@@ -1,0 +1,16 @@
+id = "uptime-badge"
+name = "System Uptime Pill"
+x = 880
+y = 300
+width = 380
+height = 84
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = true
+http = false
+storage = false
+shell = []

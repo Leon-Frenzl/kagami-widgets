@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+  .head { display:flex; justify-content:space-between; align-items:center; cursor:grab; }
+  .swatches { flex:1; display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+  .sw { display:flex; flex-direction:column; gap:5px; cursor:pointer; }
+  .chip { flex:1; border-radius:10px; border:1px solid var(--kg-line); box-shadow:0 6px 14px var(--kg-shadow); transition:transform 0.14s; }
+  .sw:hover .chip { transform:translateY(-2px); border-color:var(--kg-fg); }
+  .lbl { font-size:9px; letter-spacing:1px; color:var(--kg-fg-muted); text-transform:uppercase; }
+  .hex { font-size:10.5px; font-weight:600; color:var(--kg-fg); font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">WALLPAPER PALETTE</span>
+      <span class="kg-meta" id="toast">KLICK = HEX KOPIEREN</span>
+    </div>
+    <div class="swatches" id="swatches"></div>
+  </div>
+<script>
+const swatchesEl = document.getElementById('swatches');
+const toast = document.getElementById('toast');
+
+function rgbToHex(val) {
+  if (!val) return '#ffffff';
+  if (val.startsWith('#')) return val.toUpperCase();
+  const m = val.match(/\d+/g);
+  if (!m || m.length < 3) return val;
+  return '#' + m.slice(0, 3).map(n => Number(n).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+function readToken(varName, fallback) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+  return v || fallback;
+}
+
+function render() {
+  const items = [
+    { lbl: 'ACCENT',  raw: readToken('--kg-accent', '#f27c9d') },
+    { lbl: 'ACCENT 2', raw: readToken('--kg-accent-2', '#fb9ab5') },
+    { lbl: 'INK',     raw: readToken('--kg-fg', '#f8f5f7') },
+    { lbl: 'SURFACE', raw: readToken('--kg-surface', '#180c12') }
+  ];
+
+  swatchesEl.replaceChildren();
+  for (const it of items) {
+    const hex = rgbToHex(it.raw);
+    const wrap = document.createElement('div');
+    wrap.className = 'sw';
+    wrap.title = `${hex} kopieren`;
+    wrap.addEventListener('click', () => {
+      navigator.clipboard?.writeText(hex).catch(() => {});
+      toast.textContent = `KOPIERT: ${hex}`;
+      setTimeout(() => { toast.textContent = 'KLICK = HEX KOPIEREN'; }, 1800);
+    });
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.style.background = it.raw;
+    const lbl = document.createElement('span');
+    lbl.className = 'lbl';
+    lbl.textContent = it.lbl;
+    const h = document.createElement('span');
+    h.className = 'hex';
+    h.textContent = hex;
+    wrap.append(chip, lbl, h);
+    swatchesEl.appendChild(wrap);
+  }
+}
+
+window.addEventListener('kagami:theme', () => setTimeout(render, 40));
+render();
+</script>
+</body>
+</html>

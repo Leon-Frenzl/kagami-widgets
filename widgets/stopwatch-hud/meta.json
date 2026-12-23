@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Präzisions-Stoppuhr mit Hundertstelsekunden, Rundenzeiten-Liste (Laps) und direkter Tastatursteuerung.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["stopwatch", "timer", "laps", "offline"]
+}

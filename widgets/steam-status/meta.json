@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Live-Status-Monitor für GitHub, Discord, Cloudflare und npm über offizielle Statuspage-APIs mit Latenz-Check.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["status", "uptime", "github", "discord", "cloudflare", "http"]
+}

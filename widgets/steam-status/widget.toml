@@ -1,0 +1,16 @@
+id = "steam-status"
+name = "Service Status Board"
+x = 500
+y = 120
+width = 340
+height = 176
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = true
+storage = false
+shell = []

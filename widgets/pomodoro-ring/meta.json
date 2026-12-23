@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Minimalistischer Fokus-Timer mit radialem SVG-Countdown-Ring, 25/5/15-Minuten-Presets und Session-Zähler.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["pomodoro", "focus", "timer", "productivity", "offline"]
+}

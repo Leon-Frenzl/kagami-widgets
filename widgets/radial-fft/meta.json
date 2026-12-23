@@ -1,0 +1,8 @@
+{
+  "category": "ricing",
+  "category_label": "Ricing & Ästhetik",
+  "description": "Kreisförmiger 32-Band-WASAPI-Audio-Visualizer mit pulsierendem RMS-Kern — reagiert live auf deine Systemmusik.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["audio", "visualizer", "fft", "music", "spectrum"]
+}

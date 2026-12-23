@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:12px 16px; display:flex; flex-direction:column; justify-content:space-between; cursor:grab; }
+  .matrix { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; align-items:end; padding:6px 0; }
+  .col { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .bit { width:16px; height:16px; border-radius:50%; background:var(--kg-line); transition:background 0.2s, box-shadow 0.2s; }
+  .bit.on { background:var(--kg-accent); box-shadow:0 0 12px var(--kg-accent-glow); }
+  .bit.ghost { opacity:0; }
+  .dec { font-size:10px; color:var(--kg-fg-muted); font-variant-numeric:tabular-nums; margin-top:2px; }
+</style>
+</head>
+<body>
+  <div class="card" data-kagami-drag>
+    <div class="kg-head">
+      <span class="kg-title">BINARY CLOCK</span>
+      <span class="kg-meta" id="hms">00:00:00</span>
+    </div>
+    <div class="matrix" id="matrix"></div>
+  </div>
+<script>
+const MAX_BITS = [2, 4, 3, 4, 3, 4];
+const matrix = document.getElementById('matrix');
+const hmsEl = document.getElementById('hms');
+const cols = [];
+
+for (let c = 0; c < 6; c++) {
+  const col = document.createElement('div');
+  col.className = 'col';
+  const bits = [];
+  for (let b = 3; b >= 0; b--) {
+    const dot = document.createElement('span');
+    dot.className = 'bit' + (b >= MAX_BITS[c] ? ' ghost' : '');
+    col.appendChild(dot);
+    bits.push({ el: dot, mask: 1 << b });
+  }
+  const dec = document.createElement('span');
+  dec.className = 'dec';
+  dec.textContent = '0';
+  col.appendChild(dec);
+  matrix.appendChild(col);
+  cols.push({ bits, dec });
+}
+
+let timer = null;
+function tick() {
+  const d = new Date();
+  const str = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join('');
+  hmsEl.textContent = `${str.slice(0,2)}:${str.slice(2,4)}:${str.slice(4,6)}`;
+  for (let c = 0; c < 6; c++) {
+    const v = parseInt(str[c], 10);
+    cols[c].dec.textContent = str[c];
+    for (const bit of cols[c].bits) {
+      if (!bit.el.classList.contains('ghost')) {
+        bit.el.classList.toggle('on', (v & bit.mask) !== 0);
+      }
+    }
+  }
+}
+
+function startLoop() { clearInterval(timer); tick(); timer = setInterval(tick, 1000); }
+window.addEventListener('kagami:visibility', (e) => {
+  if (e.detail && e.detail.visible === false) clearInterval(timer);
+  else startLoop();
+});
+startLoop();
+</script>
+</body>
+</html>

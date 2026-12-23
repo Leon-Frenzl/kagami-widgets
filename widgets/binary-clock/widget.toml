@@ -1,0 +1,16 @@
+id = "binary-clock"
+name = "Binary BCD Clock"
+x = 120
+y = 120
+width = 280
+height = 176
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = false
+storage = false
+shell = []

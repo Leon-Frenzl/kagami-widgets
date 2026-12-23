@@ -1,0 +1,8 @@
+{
+  "category": "dev",
+  "category_label": "Dev & Live-Daten",
+  "description": "Kompakte Side-by-Side-Telemetrie für CPU-Auslastung, GPU-Load, VRAM und GPU-Temperatur (direkt via NVML).",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["cpu", "gpu", "temperature", "hardware", "offline"]
+}

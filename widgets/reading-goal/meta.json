@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Buch- & Lernfortschritts-Tracker mit editierbarem Titel, Seitenzähler (+5/+10 S.) und Prozentbalken.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["reading", "books", "learning", "offline"]
+}

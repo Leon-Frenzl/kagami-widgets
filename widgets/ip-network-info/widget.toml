@@ -1,0 +1,16 @@
+id = "ip-network-info"
+name = "IP & Geo Privacy HUD"
+x = 880
+y = 120
+width = 340
+height = 148
+scale = 1.0
+enabled = true
+locked = false
+monitor = 0
+
+[permissions]
+system_stats = false
+http = true
+storage = true
+shell = []

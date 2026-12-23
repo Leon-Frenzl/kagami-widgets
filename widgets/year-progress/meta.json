@@ -1,0 +1,8 @@
+{
+  "category": "productivity",
+  "category_label": "Produktivität",
+  "description": "Live-Fortschrittsbalken für Jahr, Monat, Woche und Tag mit exakter Prozentanzeige und verbleibenden Tagen.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["year", "progress", "time", "minimal", "offline"]
+}

@@ -1,0 +1,8 @@
+{
+  "category": "ricing",
+  "category_label": "Ricing & Ästhetik",
+  "description": "Astronomische Mondphasen-Anzeige (100 % lokal berechnet) mit SVG-Mondscheibe, Beleuchtung in % und Mondalter.",
+  "author": "Leon-Frenzl",
+  "version": "1.0.0",
+  "tags": ["moon", "astronomy", "lunar", "minimal", "offline"]
+}

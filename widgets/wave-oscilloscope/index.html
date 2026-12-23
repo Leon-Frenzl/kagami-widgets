@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/sdk/base.css" />
+<style>
+  .card { width:100%; height:100%; padding:10px 14px; display:flex; flex-direction:column; justify-content:space-between; cursor:grab; }
+  canvas { width:100%; height:82px; display:block; }
+</style>
+</head>
+<body>
+  <div class="card" data-kagami-drag>
+    <div class="kg-head">
+      <span class="kg-title">WAVE SCOPE</span>
+      <span class="kg-meta" id="rmsLbl">RMS 00%</span>
+    </div>
+    <canvas id="cv" width="704" height="164"></canvas>
+  </div>
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const rmsLbl = document.getElementById('rmsLbl');
+let smooth = new Array(32).fill(0.05);
+let phase = 0;
+let isVisible = true;
+
+function cssVar(name, fallback) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+
+function draw(rms) {
+  const w = cv.width, h = cv.height, mid = h / 2;
+  ctx.clearRect(0, 0, w, h);
+
+  const accent = cssVar('--kg-accent', '#f27c9d');
+  const fg = cssVar('--kg-fg', '#ffffff');
+  const line = cssVar('--kg-line', 'rgba(255,255,255,0.14)');
+
+  ctx.beginPath();
+  ctx.moveTo(0, mid);
+  ctx.lineTo(w, mid);
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  const drawWave = (sign, color, alpha, width) => {
+    ctx.beginPath();
+    const n = smooth.length;
+    for (let i = 0; i < n; i++) {
+      const x = (i / (n - 1)) * w;
+      const env = Math.sin((i / (n - 1)) * Math.PI);
+      const amp = smooth[i] * env * (mid - 14);
+      const y = mid + sign * Math.sin(i * 0.65 + phase) * amp;
+      if (i === 0) ctx.moveTo(x, y);
+      else {
+        const px = ((i - 1) / (n - 1)) * w;
+        const cx = (px + x) / 2;
+        ctx.quadraticCurveTo(px, y, cx, y);
+      }
+    }
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  };
+
+  drawWave(1, accent, 0.95, 4);
+  drawWave(-1, fg, 0.45, 2.5);
+  rmsLbl.textContent = `RMS ${String(Math.min(99, Math.round(rms * 100))).padStart(2,'0')}%`;
+}
+
+async function poll() {
+  if (!isVisible) return;
+  phase += 0.28;
+  try {
+    const s = await window.kagami.getAudioSpectrum();
+    const bands = (s && Array.isArray(s.bands) && s.bands.length) ? s.bands : smooth.map(() => 0.05);
+    for (let i = 0; i < 32; i++) smooth[i] = smooth[i] * 0.45 + (bands[i] || 0.04) * 0.55;
+    draw(s && Number.isFinite(s.rms) ? s.rms : 0.1);
+  } catch { draw(0.08); }
+}
+
+window.addEventListener('kagami:visibility', (e) => { isVisible = !(e.detail && e.detail.visible === false); });
+poll();
+setInterval(poll, 60);
+</script>
+</body>
+</html>
