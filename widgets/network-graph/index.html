@@ -30,19 +30,19 @@
     font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
   }
-  .m-lbl.down { color: var(--df-accent); }
+  .m-lbl.down { color: var(--kg-accent); }
   .m-val {
     font-size: 20px;
     font-weight: 500;
     letter-spacing: -0.6px;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 2px 10px var(--df-shadow);
+    text-shadow: 0 2px 10px var(--kg-shadow);
   }
   .scale-tag {
     font-size: 10px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     font-variant-numeric: tabular-nums;
   }
   svg {
@@ -54,7 +54,7 @@
 </style>
 </head>
 <body>
-  <div class="card" data-deskforge-drag>
+  <div class="card" data-kagami-drag>
     <div class="top">
       <div class="pair">
         <div class="metric">
@@ -72,14 +72,14 @@
     <svg id="netSvg" viewBox="0 0 352 76" shape-rendering="geometricPrecision">
       <defs>
         <linearGradient id="rxGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="var(--df-accent)" stop-opacity="0.32" />
-          <stop offset="100%" stop-color="var(--df-accent)" stop-opacity="0" />
+          <stop offset="0%" stop-color="var(--kg-accent)" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="var(--kg-accent)" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <line x1="0" y1="38" x2="352" y2="38" stroke="var(--df-line)" stroke-width="1" stroke-dasharray="3 4" />
+      <line x1="0" y1="38" x2="352" y2="38" stroke="var(--kg-line)" stroke-width="1" stroke-dasharray="3 4" />
       <path id="rxArea" d="" fill="url(#rxGrad)" />
-      <path id="rxLine" d="" fill="none" stroke="var(--df-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      <path id="txLine" d="" fill="none" stroke="var(--df-fg-muted)" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="round" />
+      <path id="rxLine" d="" fill="none" stroke="var(--kg-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="txLine" d="" fill="none" stroke="var(--kg-fg-muted)" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="round" />
     </svg>
   </div>
 <script>
@@ -129,7 +129,7 @@ function draw() {
 
 async function poll() {
   try {
-    const s = await window.deskforge.getSystemStats();
+    const s = await window.kagami.getSystemStats();
     const rx = Number(s.net_rx_kbps) || 0;
     const tx = Number(s.net_tx_kbps) || 0;
     rxVal.textContent = fmtRate(rx);
@@ -141,7 +141,7 @@ async function poll() {
 }
 
 window.addEventListener('resize', draw);
-window.addEventListener('deskforge:visibility', (e) => {
+window.addEventListener('kagami:visibility', (e) => {
   isVisible = !(e.detail && e.detail.visible === false);
   if (isVisible) poll();
 });

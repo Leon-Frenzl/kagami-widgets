@@ -16,26 +16,26 @@
   svg {
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 6px 16px var(--df-shadow));
+    filter: drop-shadow(0 6px 16px var(--kg-shadow));
   }
   .ring {
     fill: none;
-    stroke: var(--df-line);
+    stroke: var(--kg-line);
     stroke-width: 1.5;
   }
-  .tick-min { stroke: var(--df-fg-muted); stroke-width: 1.2; stroke-linecap: round; }
-  .tick-hr { stroke: var(--df-fg); stroke-width: 3; stroke-linecap: round; }
-  .hand-hr { stroke: var(--df-fg); stroke-width: 5; stroke-linecap: round; }
-  .hand-min { stroke: var(--df-fg); stroke-width: 3.4; stroke-linecap: round; }
-  .hand-sec { stroke: var(--df-accent); stroke-width: 1.8; stroke-linecap: round; }
-  .sec-ball { fill: var(--df-accent); }
+  .tick-min { stroke: var(--kg-fg-muted); stroke-width: 1.2; stroke-linecap: round; }
+  .tick-hr { stroke: var(--kg-fg); stroke-width: 3; stroke-linecap: round; }
+  .hand-hr { stroke: var(--kg-fg); stroke-width: 5; stroke-linecap: round; }
+  .hand-min { stroke: var(--kg-fg); stroke-width: 3.4; stroke-linecap: round; }
+  .hand-sec { stroke: var(--kg-accent); stroke-width: 1.8; stroke-linecap: round; }
+  .sec-ball { fill: var(--kg-accent); }
   .date-box {
     fill: none;
-    stroke: var(--df-line);
+    stroke: var(--kg-line);
     stroke-width: 1;
   }
   .date-txt {
-    fill: var(--df-fg-muted);
+    fill: var(--kg-fg-muted);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -44,7 +44,7 @@
 </style>
 </head>
 <body>
-  <div class="wrap" data-deskforge-drag>
+  <div class="wrap" data-kagami-drag>
     <svg viewBox="0 0 200 200" aria-label="Analoge Uhr">
       <circle class="ring" cx="100" cy="100" r="92" />
       <g id="ticks"></g>
@@ -56,8 +56,8 @@
         <line class="hand-sec" x1="100" y1="124" x2="100" y2="34" />
         <circle class="sec-ball" cx="100" cy="36" r="4.5" />
       </g>
-      <circle cx="100" cy="100" r="4.5" fill="var(--df-fg)" />
-      <circle cx="100" cy="100" r="2" fill="var(--df-accent)" />
+      <circle cx="100" cy="100" r="4.5" fill="var(--kg-fg)" />
+      <circle cx="100" cy="100" r="2" fill="var(--kg-accent)" />
     </svg>
   </div>
 <script>
@@ -99,7 +99,7 @@ function startLoop() {
   timer = setInterval(update, 1000);
 }
 
-window.addEventListener('deskforge:visibility', (e) => {
+window.addEventListener('kagami:visibility', (e) => {
   if (e.detail && e.detail.visible === false) clearInterval(timer);
   else startLoop();
 });

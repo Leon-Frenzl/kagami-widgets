@@ -1,7 +1,7 @@
-# DeskForge Widget Library
+# Kagami Widget Library
 
-Official widget catalog for [DeskForge](https://github.com/Leon-Frenzl/deskforge).
-Install any widget with **1 click inside DeskForge Studio (`Ctrl+Alt+W → Entdecken`)**, or download a `.dfwidget` archive from `dist/`.
+Official widget catalog for [Kagami](https://github.com/Leon-Frenzl/kagami).
+Install any widget with **1 click inside Kagami Studio (`Ctrl+Alt+W → Entdecken`)**, or download a `.kgwidget` archive from `dist/`.
 
 Every package in this repository is SHA256-verified in [`registry.json`](registry.json) and enforces **Default-Deny (`permissions.shell = []`)**.
 
@@ -49,21 +49,21 @@ Every package in this repository is SHA256-verified in [`registry.json`](registr
 
 ## Install a Widget
 
-### Option 1: 1-Click in DeskForge Studio (Recommended)
-1. Press `Ctrl+Alt+W` in DeskForge (`v1.1.0+`).
+### Option 1: 1-Click in Kagami Studio (Recommended)
+1. Press `Ctrl+Alt+W` in Kagami (`v1.1.0+`).
 2. Open the **Entdecken** tab.
-3. Click **Installieren** on any widget. DeskForge verifies the SHA256 digest and activates the widget immediately.
+3. Click **Installieren** on any widget. Kagami verifies the SHA256 digest and activates the widget immediately.
 
-### Option 2: Manual `.dfwidget` Import
-1. Download `dist/<widget-id>.dfwidget`.
-2. Open `Ctrl+Alt+W → Widgets → Import (.dfwidget)`.
+### Option 2: Manual `.kgwidget` Import
+1. Download `dist/<widget-id>.kgwidget`.
+2. Open `Ctrl+Alt+W → Widgets → Import (.kgwidget)`.
 
 ---
 
 ## Submitting Community Widgets
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [DeskForge Widget SDK](https://github.com/Leon-Frenzl/deskforge/blob/main/WIDGET_SDK.md).
-Run `.\scripts\build-catalog.ps1` locally to package `.dfwidget` files and regenerate `registry.json` before opening a pull request.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Kagami Widget SDK](https://github.com/Leon-Frenzl/kagami/blob/main/WIDGET_SDK.md).
+Run `.\scripts\build-catalog.ps1` locally to package `.kgwidget` files and regenerate `registry.json` before opening a pull request.
 
 ## License
 

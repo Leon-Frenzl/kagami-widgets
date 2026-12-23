@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "repository": "https://github.com/Leon-Frenzl/deskforge-widgets",
-  "updated_at": "2026-12-23T13:02:08Z",
+  "repository": "https://github.com/Leon-Frenzl/kagami-widgets",
+  "updated_at": "2026-12-23T13:12:25Z",
   "count": 12,
   "widgets": [
     {
@@ -26,10 +26,10 @@
         "http": false,
         "storage": false
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/analog-clock.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/analog-clock.png",
-      "sha256": "1a78ca7810e5b3e0cd5649531ffe9daad288a60c56f2fe2d09482e09309af142",
-      "size_bytes": 1672
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/analog-clock.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/analog-clock.png",
+      "sha256": "ffa4cdf47d48c77c01cab8430135f4da3b224b1fb5c312e1b30d99932a1a0ec8",
+      "size_bytes": 1671
     },
     {
       "id": "banner-hud",
@@ -53,10 +53,10 @@
         "http": false,
         "storage": true
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/banner-hud.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/banner-hud.png",
-      "sha256": "eeedd97e86f9a348abdbf3ae26a2e02b3f4839268c2181863ac1508f02175410",
-      "size_bytes": 1855
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/banner-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/banner-hud.png",
+      "sha256": "79139452edc8a5681fc48ed609637ebdf99cbb2af2b5726ded9917cb3bf5a726",
+      "size_bytes": 1857
     },
     {
       "id": "countdown-hud",
@@ -79,10 +79,10 @@
         "http": false,
         "storage": true
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/countdown-hud.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/countdown-hud.png",
-      "sha256": "82790ab981e5de257ad826a14632ce74e829c8b7fef24736186fcdd1dadccdb2",
-      "size_bytes": 2529
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/countdown-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/countdown-hud.png",
+      "sha256": "395e273b401b88a77f9d52bddeea6be80fbef874fa84562431249eaccf364808",
+      "size_bytes": 2530
     },
     {
       "id": "disk-rings",
@@ -106,10 +106,10 @@
         "http": false,
         "storage": false
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/disk-rings.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/disk-rings.png",
-      "sha256": "4fee8268e137502c71e9ebcc10b6fe624870f24ece7602530678ae75cd9471f7",
-      "size_bytes": 2038
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/disk-rings.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/disk-rings.png",
+      "sha256": "b7d3c50d0dc57ff39588851c136afe7a501ce2da0266fbb47b59dd6641e7c7e9",
+      "size_bytes": 2036
     },
     {
       "id": "hackernews-hud",
@@ -133,10 +133,10 @@
         "http": true,
         "storage": false
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/hackernews-hud.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/hackernews-hud.png",
-      "sha256": "6901931612260bf0f399d0207ae1a5e4a19d9f5a316d0ee0f6a0fb53755fe088",
-      "size_bytes": 2327
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/hackernews-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/hackernews-hud.png",
+      "sha256": "392c9732dfeb526e6da0d5450c8e7a79afc88d92d8cb74e2691410cd8c952c18",
+      "size_bytes": 2325
     },
     {
       "id": "market-ticker",
@@ -160,9 +160,9 @@
         "http": true,
         "storage": true
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/market-ticker.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/market-ticker.png",
-      "sha256": "428abd321ec2bb29fde1cb4e023679822d1d94b142f2ea03532411faccdfc455",
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/market-ticker.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/market-ticker.png",
+      "sha256": "9fea432b85fd430827c69ce787856821c60ba1640c029ca1c88e4b72113df98a",
       "size_bytes": 2331
     },
     {
@@ -187,10 +187,10 @@
         "http": false,
         "storage": false
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/network-graph.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/network-graph.png",
-      "sha256": "ed8e2019c0e5e8e94c9a15ef7604105bd8bfc46777873bfc1ef538ca3f6f7596",
-      "size_bytes": 2073
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/network-graph.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/network-graph.png",
+      "sha256": "8af866d49bab32604959fb0679e5dfe46395226302dc450c352b2519e22347b0",
+      "size_bytes": 2071
     },
     {
       "id": "photo-frame",
@@ -214,10 +214,10 @@
         "http": false,
         "storage": true
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/photo-frame.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/photo-frame.png",
-      "sha256": "13d41537d5e0b59f770cdd43e88ea139e9fb95613d8a4a72f73d10ee9ce82eb4",
-      "size_bytes": 2048
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/photo-frame.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/photo-frame.png",
+      "sha256": "16c4d31613f06f6c8d730705843d32cd94e841f9491e05790df0ed1a628fcb36",
+      "size_bytes": 2046
     },
     {
       "id": "quick-notes",
@@ -240,10 +240,10 @@
         "http": false,
         "storage": true
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/quick-notes.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/quick-notes.png",
-      "sha256": "46d7518f0a991cc880aaefb550f1fc86539bce24b7188563b413219fa0716f6f",
-      "size_bytes": 1885
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/quick-notes.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/quick-notes.png",
+      "sha256": "259888c455892538ca6ed5b9aa6d14f00f2aa0bce77007be5361883caf083c11",
+      "size_bytes": 1878
     },
     {
       "id": "todo-hud",
@@ -266,9 +266,9 @@
         "http": false,
         "storage": true
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/todo-hud.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/todo-hud.png",
-      "sha256": "425ca69ceadcf84dfb15c63a462b013fdcf1f6d021e0c9a19567b7dbc365c700",
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/todo-hud.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/todo-hud.png",
+      "sha256": "dd1568fde53ccd146ba27b8a1a519b408f2c8bec45c8067f002ce9c0a682c92d",
       "size_bytes": 2617
     },
     {
@@ -293,10 +293,10 @@
         "http": false,
         "storage": false
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/vinyl-player.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/vinyl-player.png",
-      "sha256": "cd68807470b179d38c66b5346d5ab7d1e3024f9eeb500ed2c8b8116efa2ac28e",
-      "size_bytes": 2618
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/vinyl-player.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/vinyl-player.png",
+      "sha256": "ac45fd155c1d137e389852bda90692e8625ab8658237215f31f78af9fff3bb5c",
+      "size_bytes": 2615
     },
     {
       "id": "world-clock",
@@ -319,10 +319,10 @@
         "http": false,
         "storage": true
       },
-      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/dist/world-clock.dfwidget",
-      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/previews/world-clock.png",
-      "sha256": "790460204aa260b959f5ff2a40bb35969a38aa8aba52a6c6d48bdd7ca84a5c57",
-      "size_bytes": 2127
+      "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/world-clock.kgwidget",
+      "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/world-clock.png",
+      "sha256": "7cbed284c650c1b6dc64995d964cc86075d1153b20080d13ebccd0955e3b7de5",
+      "size_bytes": 2126
     }
   ]
 }

@@ -40,12 +40,12 @@
   }
   .track {
     fill: none;
-    stroke: var(--df-line);
+    stroke: var(--kg-line);
     stroke-width: 5.5;
   }
   .arc {
     fill: none;
-    stroke: var(--df-accent);
+    stroke: var(--kg-accent);
     stroke-width: 5.5;
     stroke-linecap: round;
     transition: stroke-dashoffset 0.5s ease;
@@ -58,7 +58,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-shadow: 0 2px 8px var(--df-shadow);
+    text-shadow: 0 2px 8px var(--kg-shadow);
   }
   .drive {
     font-size: 11px;
@@ -68,20 +68,20 @@
   .pct {
     font-size: 13px;
     font-variant-numeric: tabular-nums;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
   }
   .free {
     font-size: 10px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     font-variant-numeric: tabular-nums;
   }
 </style>
 </head>
 <body>
-  <div class="card" data-deskforge-drag>
-    <div class="df-head">
-      <span class="df-title">STORAGE</span>
-      <span class="df-meta" id="driveCount">—</span>
+  <div class="card" data-kagami-drag>
+    <div class="kg-head">
+      <span class="kg-title">STORAGE</span>
+      <span class="kg-meta" id="driveCount">—</span>
     </div>
     <div class="rings" id="rings"></div>
   </div>
@@ -158,12 +158,12 @@ function render(disks) {
 
 async function poll() {
   try {
-    const s = await window.deskforge.getSystemStats();
+    const s = await window.kagami.getSystemStats();
     if (s && Array.isArray(s.disks)) render(s.disks);
   } catch {}
 }
 
-window.addEventListener('deskforge:visibility', (e) => {
+window.addEventListener('kagami:visibility', (e) => {
   isVisible = !(e.detail && e.detail.visible === false);
   if (isVisible) poll();
 });

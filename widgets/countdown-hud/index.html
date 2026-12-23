@@ -23,7 +23,7 @@
   .edit-btn {
     background: transparent;
     border: none;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     font-family: inherit;
     font-size: 10px;
     letter-spacing: 1px;
@@ -31,7 +31,7 @@
     cursor: pointer;
     padding: 0;
   }
-  .edit-btn:hover { color: var(--df-accent); }
+  .edit-btn:hover { color: var(--kg-accent); }
   .digits {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -45,13 +45,13 @@
     line-height: 1;
     letter-spacing: -1.2px;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 2px 10px var(--df-shadow);
+    text-shadow: 0 2px 10px var(--kg-shadow);
   }
-  .num.accent { color: var(--df-accent); }
+  .num.accent { color: var(--kg-accent); }
   .lbl {
     font-size: 9.5px;
     letter-spacing: 1.4px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     text-transform: uppercase;
   }
   .editor {
@@ -61,9 +61,9 @@
   }
   .editor.show { display: flex; }
   .ed-in {
-    background: var(--df-surface);
-    border: 1px solid var(--df-line);
-    color: var(--df-fg);
+    background: var(--kg-surface);
+    border: 1px solid var(--kg-line);
+    color: var(--kg-fg);
     border-radius: 6px;
     padding: 4px 7px;
     font-family: inherit;
@@ -71,32 +71,32 @@
     outline: none;
     user-select: text;
   }
-  .ed-in:focus { border-color: var(--df-accent); }
+  .ed-in:focus { border-color: var(--kg-accent); }
   .ed-title { flex: 1; min-width: 80px; }
   .foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 10px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     cursor: grab;
   }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="head" data-deskforge-drag>
-      <span class="df-title" id="evTitle">NEUJAHR 2027</span>
+    <div class="head" data-kagami-drag>
+      <span class="kg-title" id="evTitle">NEUJAHR 2027</span>
       <button class="edit-btn" id="toggleEdit">BEARBEITEN</button>
     </div>
 
     <div class="editor" id="editor">
       <input id="inTitle" class="ed-in ed-title" placeholder="Event-Titel" maxlength="40" />
       <input id="inDate" class="ed-in" type="date" />
-      <button class="df-btn" id="saveEd">OK</button>
+      <button class="kg-btn" id="saveEd">OK</button>
     </div>
 
-    <div class="digits" id="digits" data-deskforge-drag>
+    <div class="digits" id="digits" data-kagami-drag>
       <div class="cell"><span class="num accent" id="dDays">00</span><span class="lbl">TAGE</span></div>
       <div class="cell"><span class="num" id="dHours">00</span><span class="lbl">STD</span></div>
       <div class="cell"><span class="num" id="dMins">00</span><span class="lbl">MIN</span></div>
@@ -104,8 +104,8 @@
     </div>
 
     <div>
-      <div class="df-bar"><div class="df-bar-fill" id="barFill"></div></div>
-      <div class="foot" style="margin-top:5px;" data-deskforge-drag>
+      <div class="kg-bar"><div class="kg-bar-fill" id="barFill"></div></div>
+      <div class="foot" style="margin-top:5px;" data-kagami-drag>
         <span id="targetLabel">ZIEL: 01.01.2027</span>
         <span id="pctLabel">0%</span>
       </div>
@@ -189,17 +189,17 @@ saveEd.addEventListener('click', async () => {
   editor.classList.remove('show');
   toggleEdit.textContent = 'BEARBEITEN';
   tick();
-  try { await window.deskforge.storage.set('countdown', cfg); } catch {}
+  try { await window.kagami.storage.set('countdown', cfg); } catch {}
 });
 
-window.addEventListener('deskforge:visibility', (e) => {
+window.addEventListener('kagami:visibility', (e) => {
   if (e.detail && e.detail.visible === false) clearInterval(timer);
   else startLoop();
 });
 
 async function init() {
   try {
-    const saved = await window.deskforge.storage.get('countdown');
+    const saved = await window.kagami.storage.get('countdown');
     if (saved && typeof saved.targetIso === 'string') {
       cfg = {
         title: typeof saved.title === 'string' && saved.title ? saved.title : cfg.title,

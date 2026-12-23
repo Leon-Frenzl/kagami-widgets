@@ -23,13 +23,13 @@
   .pct {
     font-size: 11px;
     font-weight: 700;
-    color: var(--df-accent);
+    color: var(--kg-accent);
     font-variant-numeric: tabular-nums;
   }
   .prune-btn {
     background: transparent;
     border: none;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     font-family: inherit;
     font-size: 9.5px;
     letter-spacing: 0.9px;
@@ -37,11 +37,11 @@
     cursor: pointer;
     padding: 0;
   }
-  .prune-btn:hover { color: var(--df-accent); }
+  .prune-btn:hover { color: var(--kg-accent); }
   .add-row {
     display: flex;
     gap: 6px;
-    border-bottom: 1px solid var(--df-line);
+    border-bottom: 1px solid var(--kg-line);
     padding-bottom: 6px;
   }
   .add-input {
@@ -49,23 +49,23 @@
     background: transparent;
     border: none;
     outline: none;
-    color: var(--df-fg);
+    color: var(--kg-fg);
     font-family: inherit;
     font-size: 12px;
     user-select: text;
   }
-  .add-input::placeholder { color: var(--df-fg-muted); }
+  .add-input::placeholder { color: var(--kg-fg-muted); }
   .add-btn {
     background: transparent;
-    border: 1px solid var(--df-line);
-    color: var(--df-fg);
+    border: 1px solid var(--kg-line);
+    color: var(--kg-fg);
     border-radius: 5px;
     padding: 2px 8px;
     font-family: inherit;
     font-size: 11px;
     cursor: pointer;
   }
-  .add-btn:hover { border-color: var(--df-accent); color: var(--df-accent); }
+  .add-btn:hover { border-color: var(--kg-accent); color: var(--kg-accent); }
   .list {
     flex: 1;
     overflow-y: auto;
@@ -82,13 +82,13 @@
     padding: 3px 2px;
     font-size: 12px;
     line-height: 1.35;
-    text-shadow: 0 1px 6px var(--df-shadow);
+    text-shadow: 0 1px 6px var(--kg-shadow);
   }
   .chk {
     width: 14px;
     height: 14px;
     border-radius: 4px;
-    border: 1.5px solid var(--df-fg-muted);
+    border: 1.5px solid var(--kg-fg-muted);
     background: transparent;
     cursor: pointer;
     display: grid;
@@ -100,8 +100,8 @@
     transition: border-color 0.15s, background 0.15s;
   }
   .item.done .chk {
-    border-color: var(--df-accent);
-    background: var(--df-accent);
+    border-color: var(--kg-accent);
+    background: var(--kg-accent);
     color: #0b0d12;
   }
   .label {
@@ -114,37 +114,37 @@
   }
   .item.done .label {
     text-decoration: line-through;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
   }
   .del {
     opacity: 0;
     background: transparent;
     border: none;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     cursor: pointer;
     font-size: 12px;
     padding: 0 4px;
     transition: opacity 0.12s, color 0.12s;
   }
   .item:hover .del { opacity: 1; }
-  .del:hover { color: var(--df-accent); }
+  .del:hover { color: var(--kg-accent); }
   .empty {
     font-size: 11.5px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     padding: 10px 0;
   }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="head" data-deskforge-drag>
-      <span class="df-title">TASKS</span>
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">TASKS</span>
       <div class="meta-right">
         <button class="prune-btn" id="pruneBtn" title="Erledigte entfernen">BEREINIGEN</button>
         <span class="pct" id="ratio">0/0</span>
       </div>
     </div>
-    <div class="df-bar"><div class="df-bar-fill" id="barFill"></div></div>
+    <div class="kg-bar"><div class="kg-bar-fill" id="barFill"></div></div>
     <div class="add-row">
       <input id="taskInput" class="add-input" placeholder="+ Aufgabe eingeben & Enter…" maxlength="120" />
       <button id="addBtn" class="add-btn" aria-label="Aufgabe hinzufügen">+</button>
@@ -162,7 +162,7 @@ const barFill = document.getElementById('barFill');
 let tasks = [];
 
 async function persist() {
-  try { await window.deskforge.storage.set('tasks', tasks); } catch {}
+  try { await window.kagami.storage.set('tasks', tasks); } catch {}
 }
 
 function render() {
@@ -241,7 +241,7 @@ pruneBtn.addEventListener('click', () => {
 
 async function init() {
   try {
-    const saved = await window.deskforge.storage.get('tasks');
+    const saved = await window.kagami.storage.get('tasks');
     if (Array.isArray(saved)) {
       tasks = saved.filter(x => x && typeof x.text === 'string').map(x => ({
         id: x.id || Math.random(),

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>DeskForge Widget Library</title>
+<title>Kagami Widget Library</title>
 <style>
   :root {
     --bg: #0c0e14;
@@ -107,10 +107,10 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>DeskForge Widget Library</h1>
-        <p class="lead">Offizielle &amp; Community-Widgets für DeskForge — direkt im Studio unter <strong>Entdecken</strong> oder als <code>.dfwidget</code> installierbar.</p>
+        <h1>Kagami Widget Library</h1>
+        <p class="lead">Offizielle &amp; Community-Widgets für Kagami — direkt im Studio unter <strong>Entdecken</strong> oder als <code>.kgwidget</code> installierbar.</p>
       </div>
-      <a class="dl" href="https://github.com/Leon-Frenzl/deskforge/releases/latest">DeskForge laden</a>
+      <a class="dl" href="https://github.com/Leon-Frenzl/kagami/releases/latest">Kagami laden</a>
     </header>
 
     <div class="toolbar">
@@ -192,7 +192,7 @@ function render() {
     const dl = document.createElement('a');
     dl.className = 'dl';
     dl.href = w.download_url;
-    dl.textContent = '.dfwidget laden';
+    dl.textContent = '.kgwidget laden';
     foot.append(sz, dl);
 
     body.append(top, desc, badges, foot);
@@ -211,7 +211,7 @@ document.getElementById('pills').addEventListener('click', (e) => {
   render();
 });
 
-fetch('https://raw.githubusercontent.com/Leon-Frenzl/deskforge-widgets/main/registry.json')
+fetch('https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/registry.json')
   .then(r => r.json())
   .then(data => { allWidgets = data.widgets || []; render(); })
   .catch(() => {

@@ -18,23 +18,23 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: 6px;
-    border-bottom: 1px solid var(--df-line);
+    border-bottom: 1px solid var(--kg-line);
     cursor: grab;
   }
   .head:active { cursor: grabbing; }
   .head-r { display: flex; align-items: center; gap: 8px; }
   .cur-btn {
     background: transparent;
-    border: 1px solid var(--df-line);
+    border: 1px solid var(--kg-line);
     border-radius: 5px;
-    color: var(--df-fg);
+    color: var(--kg-fg);
     font-family: inherit;
     font-size: 9.5px;
     letter-spacing: 1px;
     padding: 2px 6px;
     cursor: pointer;
   }
-  .cur-btn:hover { border-color: var(--df-accent); color: var(--df-accent); }
+  .cur-btn:hover { border-color: var(--kg-accent); color: var(--kg-accent); }
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -50,7 +50,7 @@
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
   }
   .price {
     font-size: 19px;
@@ -58,25 +58,25 @@
     line-height: 1.1;
     letter-spacing: -0.6px;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 2px 10px var(--df-shadow);
+    text-shadow: 0 2px 10px var(--kg-shadow);
   }
-  .price.accent { color: var(--df-accent); }
+  .price.accent { color: var(--kg-accent); }
   .sub {
     font-size: 9.5px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
   }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="head" data-deskforge-drag>
-      <span class="df-title">MARKETS &amp; FX</span>
+    <div class="head" data-kagami-drag>
+      <span class="kg-title">MARKETS &amp; FX</span>
       <div class="head-r">
-        <span class="df-meta" id="ts">—</span>
+        <span class="kg-meta" id="ts">—</span>
         <button class="cur-btn" id="curBtn" type="button">EUR</button>
       </div>
     </div>
-    <div class="grid" data-deskforge-drag>
+    <div class="grid" data-kagami-drag>
       <div class="tile">
         <span class="sym">BTC</span>
         <span class="price accent" id="btcVal">—</span>
@@ -114,8 +114,8 @@ let isVisible = true;
 
 async function fetchJson(url) {
   try {
-    if (window.deskforge && window.deskforge.httpGet) {
-      const resp = await window.deskforge.httpGet(url);
+    if (window.kagami && window.kagami.httpGet) {
+      const resp = await window.kagami.httpGet(url);
       if (resp && resp.status >= 200 && resp.status < 300 && resp.body) return JSON.parse(resp.body);
     }
   } catch {}
@@ -167,17 +167,17 @@ async function poll() {
 
 curBtn.addEventListener('click', async () => {
   currency = currency === 'EUR' ? 'USD' : 'EUR';
-  try { await window.deskforge.storage.set('currency', currency); } catch {}
+  try { await window.kagami.storage.set('currency', currency); } catch {}
   poll();
 });
 
-window.addEventListener('deskforge:visibility', (e) => {
+window.addEventListener('kagami:visibility', (e) => {
   isVisible = !(e.detail && e.detail.visible === false);
 });
 
 async function init() {
   try {
-    const saved = await window.deskforge.storage.get('currency');
+    const saved = await window.kagami.storage.get('currency');
     if (saved === 'EUR' || saved === 'USD') currency = saved;
   } catch {}
   poll();

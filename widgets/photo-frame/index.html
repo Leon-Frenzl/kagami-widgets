@@ -17,9 +17,9 @@
     flex: 1;
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid var(--df-line);
-    background: var(--df-surface);
-    box-shadow: 0 10px 26px var(--df-shadow);
+    border: 1px solid var(--kg-line);
+    background: var(--kg-surface);
+    box-shadow: 0 10px 26px var(--kg-shadow);
     display: grid;
     place-items: center;
     cursor: grab;
@@ -39,7 +39,7 @@
     gap: 8px;
     text-align: center;
     padding: 18px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     font-size: 11px;
   }
   .pick-btn {
@@ -48,8 +48,8 @@
     right: 8px;
     opacity: 0;
     background: rgba(10, 12, 18, 0.72);
-    border: 1px solid var(--df-line);
-    color: var(--df-fg);
+    border: 1px solid var(--kg-line);
+    color: var(--kg-fg);
     border-radius: 7px;
     padding: 4px 8px;
     font-family: inherit;
@@ -60,27 +60,27 @@
     transition: opacity 0.15s, border-color 0.15s;
   }
   .frame:hover .pick-btn, .frame.empty .pick-btn { opacity: 1; }
-  .pick-btn:hover { border-color: var(--df-accent); color: var(--df-accent); }
+  .pick-btn:hover { border-color: var(--kg-accent); color: var(--kg-accent); }
   .caption {
     background: transparent;
     border: none;
     outline: none;
     text-align: center;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     font-family: inherit;
     font-size: 10.5px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     width: 100%;
     user-select: text;
-    text-shadow: 0 1px 6px var(--df-shadow);
+    text-shadow: 0 1px 6px var(--kg-shadow);
   }
   #fileIn { display: none; }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="frame empty" id="frame" data-deskforge-drag>
+    <div class="frame empty" id="frame" data-kagami-drag>
       <img id="imgEl" alt="Foto-Vorschau" />
       <div class="placeholder" id="placeholder">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
@@ -122,7 +122,7 @@ fileIn.addEventListener('change', () => {
   reader.onload = async () => {
     if (typeof reader.result === 'string' && reader.result.startsWith('data:image/')) {
       setImage(reader.result);
-      try { await window.deskforge.storage.set('image', reader.result); } catch {}
+      try { await window.kagami.storage.set('image', reader.result); } catch {}
     }
   };
   reader.readAsDataURL(file);
@@ -131,14 +131,14 @@ fileIn.addEventListener('change', () => {
 caption.addEventListener('input', () => {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
-    try { await window.deskforge.storage.set('caption', caption.value); } catch {}
+    try { await window.kagami.storage.set('caption', caption.value); } catch {}
   }, 300);
 });
 
 async function init() {
   try {
-    const img = await window.deskforge.storage.get('image');
-    const cap = await window.deskforge.storage.get('caption');
+    const img = await window.kagami.storage.get('image');
+    const cap = await window.kagami.storage.get('caption');
     if (img) setImage(img);
     if (typeof cap === 'string') caption.value = cap;
   } catch {}

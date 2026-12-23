@@ -23,13 +23,13 @@
     outline: none;
     text-align: center;
     width: 100%;
-    color: var(--df-fg);
+    color: var(--kg-fg);
     font-family: inherit;
     font-size: 32px;
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    text-shadow: 0 3px 16px var(--df-shadow);
+    text-shadow: 0 3px 16px var(--kg-shadow);
     user-select: text;
   }
   .card.editorial .line-main {
@@ -55,7 +55,7 @@
   .rule {
     width: 26px;
     height: 1px;
-    background: var(--df-accent);
+    background: var(--kg-accent);
     opacity: 0.8;
   }
   .line-sub {
@@ -63,7 +63,7 @@
     border: none;
     outline: none;
     text-align: center;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     font-family: inherit;
     font-size: 10.5px;
     letter-spacing: 2.2px;
@@ -79,9 +79,9 @@
     right: 8px;
     opacity: 0;
     background: transparent;
-    border: 1px solid var(--df-line);
+    border: 1px solid var(--kg-line);
     border-radius: 5px;
-    color: var(--df-fg-muted);
+    color: var(--kg-fg-muted);
     font-family: inherit;
     font-size: 9px;
     letter-spacing: 1px;
@@ -91,11 +91,11 @@
     transition: opacity 0.15s, border-color 0.15s, color 0.15s;
   }
   .card:hover .style-btn { opacity: 1; }
-  .style-btn:hover { border-color: var(--df-accent); color: var(--df-accent); }
+  .style-btn:hover { border-color: var(--kg-accent); color: var(--kg-accent); }
 </style>
 </head>
 <body>
-  <div class="card" id="card" data-deskforge-drag>
+  <div class="card" id="card" data-kagami-drag>
     <button class="style-btn" id="styleBtn" title="Typografie-Stil wechseln">MONO</button>
     <input id="mainText" class="line-main" value="LESS BUT BETTER" aria-label="Haupttitel" maxlength="48" />
     <div class="sub-row">
@@ -125,7 +125,7 @@ function scheduleSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
     try {
-      await window.deskforge.storage.set('banner', {
+      await window.kagami.storage.set('banner', {
         main: mainText.value,
         sub: subText.value,
         styleIdx,
@@ -144,7 +144,7 @@ styleBtn.addEventListener('click', () => {
 
 async function init() {
   try {
-    const saved = await window.deskforge.storage.get('banner');
+    const saved = await window.kagami.storage.get('banner');
     if (saved && typeof saved === 'object') {
       if (typeof saved.main === 'string') mainText.value = saved.main;
       if (typeof saved.sub === 'string') subText.value = saved.sub;

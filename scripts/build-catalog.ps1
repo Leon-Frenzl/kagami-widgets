@@ -1,5 +1,5 @@
 param(
-    [string]$RepoSlug = "Leon-Frenzl/deskforge-widgets",
+    [string]$RepoSlug = "Leon-Frenzl/kagami-widgets",
     [string]$Branch = "main",
     [switch]$CheckOnly
 )
@@ -19,7 +19,7 @@ $allowedExt = @(".html", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp"
 
 if (-not $CheckOnly) {
     New-Item -ItemType Directory -Force -Path $distRoot | Out-Null
-    Get-ChildItem $distRoot -Filter "*.dfwidget" -File -ErrorAction SilentlyContinue | Remove-Item -Force
+    Get-ChildItem $distRoot -Filter "*.kgwidget" -File -ErrorAction SilentlyContinue | Remove-Item -Force
 }
 
 function Parse-TomlScalar([string]$text, [string]$key, $defaultVal) {
@@ -91,7 +91,7 @@ foreach ($dir in $dirs) {
         $packFiles += $f
     }
 
-    $pkgPath = Join-Path $distRoot "$id.dfwidget"
+    $pkgPath = Join-Path $distRoot "$id.kgwidget"
     $sha256 = ""
     $sizeBytes = 0
 
@@ -137,7 +137,7 @@ foreach ($dir in $dirs) {
             http         = $permHttp
             storage      = $permStorage
         }
-        download_url   = "https://raw.githubusercontent.com/$RepoSlug/$Branch/dist/$id.dfwidget"
+        download_url   = "https://raw.githubusercontent.com/$RepoSlug/$Branch/dist/$id.kgwidget"
         preview_url    = $previewUrl
         sha256         = $sha256
         size_bytes     = $sizeBytes
@@ -154,7 +154,7 @@ if (-not $CheckOnly) {
     }
     $json = $registry | ConvertTo-Json -Depth 6
     [System.IO.File]::WriteAllText($registryPath, $json + "`n", [System.Text.UTF8Encoding]::new($false))
-    Write-Host "Built $($entries.Count) .dfwidget packages and updated registry.json"
+    Write-Host "Built $($entries.Count) .kgwidget packages and updated registry.json"
 } else {
     Write-Host "Validated $($entries.Count) widgets cleanly."
 }
