@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/Leon-Frenzl/kagami-widgets",
-  "updated_at": "2026-12-23T14:53:29Z",
+  "updated_at": "2026-12-23T15:39:13Z",
   "count": 60,
   "widgets": [
     {
@@ -254,7 +254,7 @@
       "category_label": "Ricing & Ästhetik",
       "description": "Kagamis ikonische Depth Clock: riesige Typografie hinter deinem Wallpaper-Motiv via lokalem ONNX-Cutout.",
       "author": "Leon-Frenzl",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tags": [
         "starter",
         "clock",
@@ -271,8 +271,8 @@
       },
       "download_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/dist/clock-glass.kgwidget",
       "preview_url": "https://raw.githubusercontent.com/Leon-Frenzl/kagami-widgets/main/previews/clock-glass.png",
-      "sha256": "9850f34f4cf075f11f33fe04ada1ed6e79ce61b82202bca58562fc902deee120",
-      "size_bytes": 2678
+      "sha256": "32814db8673ed787a0bd15d933160b64926a02c2395094c248bf33d83501b7af",
+      "size_bytes": 2753
     },
     {
       "id": "color-palette",

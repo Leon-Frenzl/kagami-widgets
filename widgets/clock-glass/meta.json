@@ -3,6 +3,6 @@
   "category_label": "Ricing & Ästhetik",
   "description": "Kagamis ikonische Depth Clock: riesige Typografie hinter deinem Wallpaper-Motiv via lokalem ONNX-Cutout.",
   "author": "Leon-Frenzl",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "tags": ["starter", "clock", "depth", "onnx", "hero"]
 }

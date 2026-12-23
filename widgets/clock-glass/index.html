@@ -191,30 +191,32 @@
       maskTimer = setTimeout(() => refreshMask(0), 120);
     });
 
-    let isVisible = true;
     let minuteTimer = null;
     function scheduleMinuteTick() {
       clearTimeout(minuteTimer);
-      if (!isVisible) return;
       const now = new Date();
       const delay = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 30;
       minuteTimer = setTimeout(() => {
         updateClock();
         scheduleMinuteTick();
-      }, Math.max(250, delay));
+      }, Math.max(250, Math.min(delay, 15000)));
     }
 
-    window.addEventListener('kagami:visibility', (e) => {
-      const next = !(e.detail && e.detail.visible === false);
-      if (next !== isVisible) {
-        isVisible = next;
-        if (isVisible) {
-          updateClock();
-          scheduleMinuteTick();
-        } else {
-          clearTimeout(minuteTimer);
-        }
-      }
+    // Never freeze the Depth Clock while occluded (e.g. behind translucent/Acrylic windows or Peek);
+    // updating 2 text nodes costs ~0% CPU and keeps the clock accurate at all times.
+    window.addEventListener('kagami:clock-tick', () => {
+      updateClock();
+      scheduleMinuteTick();
+    });
+
+    window.addEventListener('kagami:visibility', () => {
+      updateClock();
+      scheduleMinuteTick();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      updateClock();
+      scheduleMinuteTick();
     });
 
     updateClock();
